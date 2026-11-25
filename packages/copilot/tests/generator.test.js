@@ -300,6 +300,24 @@ describe('plugin-root rewriting and vendoring', () => {
   });
 });
 
+describe('--check', () => {
+  test('reports a changed, a missing and a stale file against an edited copy of the output', () => {
+    const os = require('os');
+    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'copilot-check-'));
+    try {
+      const { output } = generator.generate({ packagesDir: PACKAGES_DIR, outputDir: scratch, dryRun: false, verbose: false });
+      output.flush();
+      expect(generator.diffAgainstDisk(output)).toEqual([]);
+      fs.appendFileSync(path.join(scratch, 'copilot-instructions.md'), 'edited\n');
+      fs.rmSync(path.join(scratch, 'agents', 'code-reviewer.agent.md'));
+      fs.writeFileSync(path.join(scratch, 'agents', 'extra.agent.md'), '---\ndescription: x\n---\n');
+      expect(generator.diffAgainstDisk(output)).toEqual(['missing: agents/code-reviewer.agent.md', 'changed: copilot-instructions.md', 'stale: agents/extra.agent.md']);
+    } finally {
+      fs.rmSync(scratch, { recursive: true, force: true });
+    }
+  }, 60000);
+});
+
 describe('determinism', () => {
   test('two generations produce byte-identical file sets, and the committed output is current (--check)', () => {
     const options = { packagesDir: PACKAGES_DIR, outputDir: OUTPUT_DIR, dryRun: true, verbose: false };

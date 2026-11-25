@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.github/prompts/ensemble-<command>.prompt.md` for every command, invoked as `/ensemble-<command>` in VS Code; hidden commands go to `prompts/_hidden/`.
 - `.github/skills/<name>/` for every source skill, with `references/`, `reference/`, `scripts/`, `REFERENCE.md` and `adapter.yaml` beside the `SKILL.md`.
 - `.github/copilot-instructions.md` with the agent routing, command list and workflow notes.
-- `.github/hooks/ensemble-<package>.json` for the hook events Copilot can honour, run through `.github/ensemble/hook-adapter.js`, which rebuilds the Claude Code payload and exit-code contract; the unsupported events are listed in the README.
-- `.github/ensemble/<package>/` vendored runtime files for every `${CLAUDE_PLUGIN_ROOT}` path, rewritten to the installed layout.
+- `.github/hooks/ensemble.json` for the hook events Copilot can honour, run through `.github/ensemble/hook-adapter.js`, which rebuilds the Claude Code payload and translates the exit-code and decision contract; the partial and unsupported events are listed in the README.
+- `.github/ensemble/lib/<package>/` vendored runtime files for every `${CLAUDE_PLUGIN_ROOT}` path, rewritten to the installed layout.
+- `.github/plugin/plugin.json`, a Copilot CLI plugin manifest in the legacy format, so the package installs with `copilot plugin install`.
 - `bin/install.js` (`npx ensemble-copilot-install <path> [--force] [--link]`) installs the owned entries into a project's `.github/` tree without touching anything else there.
 - `--check` mode that diffs a fresh generation against the committed output.
