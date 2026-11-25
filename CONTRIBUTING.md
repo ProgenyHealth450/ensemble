@@ -250,7 +250,7 @@ Skills follow the [Agent Skills specification](https://agentskills.io/specificat
 - One skill is one directory, `packages/<pkg>/skills/<name>/SKILL.md`, and the directory name must equal the `name` in the frontmatter (lowercase letters, digits and hyphens).
 - Frontmatter may only use `name`, `description` (max 1024 characters), `license`, `compatibility`, `metadata` and `allowed-tools`. Put a version in `metadata.version` (a quoted string), not a top-level `version:`.
 - Keep `SKILL.md` under 500 lines; move detail into `REFERENCE.md` or other files in the skill directory.
-- Run `npm run validate:skills` before opening a PR (it also runs as part of `npm run validate`). It checks the source skills and the generated pi and codex output, so regenerate first if you changed a skill.
+- Run `npm run validate:skills` before opening a PR (it also runs as part of `npm run validate`). It checks the source skills and the generated pi and codex output, so regenerate first if you changed a skill. The Copilot output is checked by the `packages/copilot` tests, so regenerate it too (`npm run generate:copilot`).
 
 One exemption: skills whose directory name starts with `ensemble-` may carry the host keys `user-invocable`, `disable-model-invocation`, `argument-hint`, `model` and `capabilities` at the top level. The generators emit these command-wrapper skills with such keys, and Claude Code reads `ensemble-assess` straight from the plugin directory, where the keys must stay top-level to hide it from the slash menu. Any other skill using them fails the gate.
 
@@ -272,7 +272,7 @@ A command can be backed by a skill so that one prompt serves every runtime. Put 
 1. **Dry run** (writes nothing): `node scripts/migrate-command-to-skill.js packages/<pkg>/commands/<cmd>.yaml [--name ensemble-<cmd>]`. It prints the files it would write and a size estimate, and warns above 5k tokens or 500 lines (split phases into `references/*.md`, one level deep, named as backticked relative paths in `SKILL.md`). It refuses to run when the skill directory already exists.
 2. **Write**: add `--write`. This creates `skills/<name>/SKILL.md` (frontmatter `name`, `description`, `disable-model-invocation: true`, `metadata.version`, `metadata.category`) and shrinks the YAML to its unchanged `metadata:` block plus `skill:`; the manifest is schema-validated before it is written. For a dispatcher the routing table becomes the skill's `## Subcommands` section, each keyword pointing at `../ensemble-<ref>/SKILL.md`; the converter warns about any target that has no sibling skill.
 3. **Parity**: `node scripts/migrate-command-to-skill.js <cmd>.yaml --check-parity [--base <ref>]` reads the pre-migration YAML with `git show <ref>:<path>` (default `HEAD`; use the pre-migration commit once the manifest is committed) and fails, listing them, if any sentence or list item of the Claude, Pi or OpenCode render is missing from `SKILL.md` plus `references/*.md`. Re-run it after every edit that trims or splits the skill.
-4. **Regenerate**: `npm run generate && npm run generate:pi && npm run generate:codex`.
+4. **Regenerate**: `npm run generate && npm run generate:pi && npm run generate:codex && npm run generate:copilot`.
 5. **Validate**: `npm run validate`, then the targeted jest suites (re-point anything that read the command's YAML prompt: capability drift gate, prompt budget, default-equivalence goldens).
 6. **Live probe**: `claude -p "/<plugin>:<cmd> <args>" --plugin-dir packages/<pkg> --output-format stream-json --verbose` with an argument that triggers a HALT text that exists only in `SKILL.md` or a reference.
 
@@ -368,13 +368,13 @@ Follow [Keep a Changelog](https://keepachangelog.com/) format:
 
 ## PR Flow
 
-- **Size**: aim for fewer than ~400 changed hand-written lines. Generated output does not count: `packages/pi|codex|opencode/**`, generated command/agent `.md` files (those with a sibling `.yaml` source), `**/bundle/**`, lockfiles, `.beads/**` and `*.min.js`. `scripts/pr-size.js` posts an advisory warning when a PR is over; it never blocks.
+- **Size**: aim for fewer than ~400 changed hand-written lines. Generated output does not count: `packages/pi|codex|opencode/**`, `packages/copilot/.github/**`, generated command/agent `.md` files (those with a sibling `.yaml` source), `**/bundle/**`, lockfiles, `.beads/**` and `*.min.js`. `scripts/pr-size.js` posts an advisory warning when a PR is over; it never blocks.
 - **New component** (package, plugin, hook, guard): its own PR with its own review bar, never bundled into a refactor or audit PR.
 - **Stack small PRs** and merge each as it lands ([stacked PRs guide](docs/guides/stacked-prs.md)).
 - **Short-lived branches**: when the base moves (a consolidation or version bump lands), merge or rebase `origin/dev` the same day rather than redoing work later.
 - **Definition of done**: the required checks (`validate`, `test (22)`, `test (24)`) are green and the `pr-review-cycle` stopping rule is met. Blocking findings are only a proven break of a default-on control, data loss, or a failed required check; opt-in and best-effort findings become beads, not another review round.
 - **Before pushing**: when available, run `npm run ci:local` (clean-clone CI parity) so Linux-only failures show up locally; otherwise run the full `npm run validate` and test suites.
-- **Consumer check** before removing or renaming a command, skill, agent or CLI flag: search consumers in sibling repos and in the `packages/pi`, `packages/codex` and `packages/opencode` outputs (for example, Foreman invokes `/ensemble:create-trd-foreman`). Leave a thin deprecated shim for one release unless the consumer change merges in the same window.
+- **Consumer check** before removing or renaming a command, skill, agent or CLI flag: search consumers in sibling repos and in the `packages/pi`, `packages/codex`, `packages/opencode` and `packages/copilot/.github` outputs (for example, Foreman invokes `/ensemble:create-trd-foreman`). Leave a thin deprecated shim for one release unless the consumer change merges in the same window.
 
 ## Submitting Changes
 

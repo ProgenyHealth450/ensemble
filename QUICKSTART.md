@@ -21,7 +21,7 @@ This drives the feature lifecycle (PRD, TRD, implementation) and pauses at gates
 
 `feature` is the front door to `ensemble-new-feature`, the engine that holds the run state: it turns `new`, `resume`, `status` and `abandon` into the engine's `--idea`, `--status` and `--abandon` flags. You only need `ensemble-new-feature` directly for a flag the keywords don't cover.
 
-> With the `ensemble-full` bundle, Claude Code commands are `/ensemble-full:ensemble-<name>`. The `/ensemble:<name>` form applies to standalone plugins and the Pi, Codex and OpenCode runtimes.
+> With the `ensemble-full` bundle, Claude Code commands are `/ensemble-full:ensemble-<name>`. The `/ensemble:<name>` form applies to standalone plugins and the Pi, Codex and OpenCode runtimes. GitHub Copilot uses `/ensemble-<name>`.
 
 ## Where artifacts land
 
