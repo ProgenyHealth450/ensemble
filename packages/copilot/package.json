@@ -1,0 +1,54 @@
+{
+  "name": "@sunstone-partners/ensemble-copilot",
+  "version": "1.0.0",
+  "description": "GitHub Copilot runtime support - translates Ensemble agents, commands, skills and hooks into the .github/ Copilot customization layout",
+  "files": [
+    ".github/",
+    "bin/",
+    ".claude-plugin/",
+    "AGENTS.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "generate": "node ../../scripts/generate-copilot/index.js",
+    "generate:check": "node ../../scripts/generate-copilot/index.js --check",
+    "install:project": "node ./bin/install.js",
+    "test": "jest --passWithNoTests",
+    "validate:version": "node -e \"const p=require('./package.json');const c=require('./.claude-plugin/plugin.json');if(p.version!==c.version){console.error('Version mismatch: package.json='+p.version+' plugin.json='+c.version);process.exit(1)}console.log('Version sync OK:',p.version)\"",
+    "prepublishOnly": "npm run generate && npm run test && npm run validate:version && npm pack --dry-run"
+  },
+  "keywords": [
+    "copilot",
+    "github-copilot",
+    "ensemble",
+    "ai-agents",
+    "translation"
+  ],
+  "author": {
+    "name": "Sunstone Partners",
+    "email": "info@sunstonepartners.com"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "ensemble-copilot-install": "./bin/install.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sunstone-Partners/ensemble.git",
+    "directory": "packages/copilot"
+  },
+  "homepage": "https://github.com/Sunstone-Partners/ensemble/tree/main/packages/copilot",
+  "bugs": {
+    "url": "https://github.com/Sunstone-Partners/ensemble/issues"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
