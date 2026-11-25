@@ -1,11 +1,14 @@
 ---
 name: ensemble-refine-prd
 description: "Refine and enhance existing PRD with stakeholder feedback and additional detail, or from a meeting summary with --from-meeting"
-disable-model-invocation: true
 metadata:
   version: "2.9.0"
   category: planning
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-refine-prd` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Refine and enhance an existing Product Requirements Document based on stakeholder
 feedback, additional research, or identified gaps. Updates PRD while maintaining

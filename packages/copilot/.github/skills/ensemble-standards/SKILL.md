@@ -1,11 +1,14 @@
 ---
 name: ensemble-standards
 description: "Dispatch to a coding-standards subcommand by keyword (discover, inject, fold)"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: analysis
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-standards` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Thin routing layer over the project coding-standards commands: discovering
 conventions into a standards/ index, injecting the task-relevant subset into agent

@@ -1,11 +1,14 @@
 ---
 name: ensemble-feature
 description: "Dispatch to the feature-lifecycle workflow by keyword (new, resume, status, abandon)"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: implementation
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-feature` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Single canonical front door for the feature lifecycle. Thin routing layer over the
 existing resumable, checkpointed `/ensemble:new-feature` workflow -- "new" starts a

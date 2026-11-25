@@ -142,22 +142,62 @@ describe('copied skills', () => {
     expect(shipped).toEqual(sourceSkills().map((s) => s.name).sort());
   });
 
-  test('each SKILL.md equals its source after the plugin-root rewrite, and is byte-identical when the source names no plugin-root path', () => {
+  test('each SKILL.md equals its source after the plugin-root rewrite and the Copilot adaptations, and is byte-identical when neither applies', () => {
     const manifest = readJson(path.join(OUTPUT_DIR, LAYOUT.manifest));
     const rewritten = new Set(manifest.skills.filter((s) => s.rewrittenPluginRoot).map((s) => s.name));
+    const adapted = new Map(manifest.skills.map((s) => [s.name, s.copilotAdaptations]));
+    const skillByCommand = new Map(
+      sourceCommands().map((c) => [path.basename(c.file, '.yaml'), yaml.load(fs.readFileSync(c.file, 'utf8')).skill])
+    );
+    const commandBySkill = new Map([...skillByCommand].map(([cmd, skill]) => [skill, `ensemble-${cmd}`]));
     for (const skill of sourceSkills()) {
       const source = fs.readFileSync(path.join(skill.dir, 'SKILL.md'), 'utf8').replace(/\r\n/g, '\n');
       const out = fs.readFileSync(path.join(OUTPUT_DIR, LAYOUT.skills, skill.name, 'SKILL.md'), 'utf8');
-      if (/\$\{?CLAUDE_PLUGIN_ROOT\}?\//.test(source)) {
-        expect({ name: skill.name, rewritten: rewritten.has(skill.name) }).toEqual({ name: skill.name, rewritten: true });
-        const skillByCommand = new Map(
-          sourceCommands().map((c) => [path.basename(c.file, '.yaml'), yaml.load(fs.readFileSync(c.file, 'utf8')).skill])
-        );
-        expect(out).toBe(generator.rewritePluginRoot(source, skill.pkg, skillByCommand).text);
-      } else {
+      const needsRewrite = /\$\{?CLAUDE_PLUGIN_ROOT\}?\//.test(source);
+      expect({ name: skill.name, rewritten: rewritten.has(skill.name) }).toEqual({ name: skill.name, rewritten: needsRewrite });
+      const afterRewrite = needsRewrite ? generator.rewritePluginRoot(source, skill.pkg, skillByCommand).text : source;
+      const expected = generator.adaptSkillForCopilot(afterRewrite, commandBySkill.get(skill.name) || skill.name);
+      expect({ name: skill.name, adaptations: adapted.get(skill.name) }).toEqual({ name: skill.name, adaptations: expected.adaptations });
+      expect(out).toBe(expected.text);
+      if (!needsRewrite && expected.adaptations.length === 0) {
         expect({ name: skill.name, identical: out === source }).toEqual({ name: skill.name, identical: true });
       }
     }
+  });
+
+  test('no shipped skill carries disable-model-invocation: Copilot CLI refuses the skill tool call its own slash command makes', () => {
+    for (const name of shipped) {
+      const { data } = frontmatterOf(path.join(OUTPUT_DIR, LAYOUT.skills, name, 'SKILL.md'));
+      expect({ name, flag: data['disable-model-invocation'] }).toEqual({ name, flag: undefined });
+    }
+  });
+
+  test('every shipped skill that uses $ARGUMENTS defines it for Copilot right under the frontmatter, naming its slash command', () => {
+    const manifest = readJson(path.join(OUTPUT_DIR, LAYOUT.manifest));
+    const commandOf = new Map(manifest.prompts.map((p) => [p.skill, p.command]));
+    let count = 0;
+    for (const name of shipped) {
+      const { body } = frontmatterOf(path.join(OUTPUT_DIR, LAYOUT.skills, name, 'SKILL.md'));
+      if (!/\$ARGUMENTS\b/.test(body)) continue;
+      count += 1;
+      const note = `> GitHub Copilot does not substitute \`$ARGUMENTS\`. Wherever this skill says \`$ARGUMENTS\`, use the text the user\n> typed after \`/${commandOf.get(name) || name}\``;
+      expect({ name, startsWithNote: body.replace(/^\n+/, '').startsWith(note) }).toEqual({ name, startsWithNote: true });
+      expect({ name, blankLineAfterNote: /> arguments are empty\.\n\n[^\n>]/.test(body) }).toEqual({ name, blankLineAfterNote: true });
+    }
+    expect(count).toBeGreaterThan(0);
+  });
+
+  test('adaptSkillForCopilot unit: drops the flag, defines $ARGUMENTS once, leaves other skills untouched', () => {
+    const plain = '---\nname: x\ndescription: d\n---\n\nBody.\n';
+    expect(generator.adaptSkillForCopilot(plain, 'x')).toEqual({ text: plain, adaptations: [] });
+    const flagged = '---\nname: x\ndescription: d\ndisable-model-invocation: true\nmetadata:\n  version: "1"\n---\n\nUse $ARGUMENTS here.\n';
+    const result = generator.adaptSkillForCopilot(flagged, 'ensemble-x');
+    expect(result.adaptations).toEqual(['model-invocation', 'arguments']);
+    expect(result.text).toBe(
+      '---\nname: x\ndescription: d\nmetadata:\n  version: "1"\n---\n\n> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user\n> typed after `/ensemble-x` (or after the skill name in their prompt); when nothing follows the command, the\n> arguments are empty.\n\nUse $ARGUMENTS here.\n'
+    );
+    const again = generator.adaptSkillForCopilot(result.text, 'ensemble-x');
+    expect(again.adaptations).toEqual(['arguments']);
   });
 
   test('references, reference, scripts, REFERENCE.md and adapter.yaml ship beside SKILL.md and nothing else', () => {

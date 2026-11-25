@@ -1,11 +1,14 @@
 ---
 name: ensemble-prd
 description: "Dispatch to a PRD-authoring or PRD-refinement subcommand by keyword"
-disable-model-invocation: true
 metadata:
   version: "1.1.0"
   category: planning
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-prd` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Thin routing layer over the existing create-prd / refine-prd commands. Reads and
 follows the matching sibling command's own SKILL.md, passing

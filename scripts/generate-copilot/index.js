@@ -402,9 +402,53 @@ function checkSkill(skill, rootDir) {
 }
 
 /**
+ * Adapt one SKILL.md to what Copilot runs. Two edits, each applied only when it is needed:
+ *
+ *   1. `disable-model-invocation` is dropped from the frontmatter. Copilot CLI turns
+ *      `/<skill> text` into a prompt that the model answers by calling its `skill` tool, and the
+ *      flag makes that call fail ("Skill model invocation disabled: <skill>"), so a command skill
+ *      shipped with the flag cannot run on the CLI at all. Without it, VS Code and the CLI still
+ *      list the skill as a slash command; the model may also load it by description.
+ *   2. `$ARGUMENTS` is not substituted by any Copilot surface (Claude Code does it; the Agent
+ *      Skills spec defines no placeholder). A skill that uses it gets a note under the frontmatter
+ *      that defines the placeholder as the text after the slash command, so the model does not
+ *      read it as empty and halt.
+ *
+ * Returns the text and the list of adaptations applied (`'model-invocation'`, `'arguments'`).
+ */
+function adaptSkillForCopilot(text, commandName) {
+  const adaptations = [];
+  const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!match) return { text, adaptations };
+  let frontmatter = match[1];
+  let body = text.slice(match[0].length);
+
+  const withoutFlag = frontmatter.replace(/^disable-model-invocation:[^\n]*\n?/m, '');
+  if (withoutFlag !== frontmatter) {
+    frontmatter = withoutFlag.replace(/\n$/, '');
+    adaptations.push('model-invocation');
+  }
+
+  if (/\$ARGUMENTS\b/.test(body)) {
+    const note = [
+      `> GitHub Copilot does not substitute \`$ARGUMENTS\`. Wherever this skill says \`$ARGUMENTS\`, use the text the user`,
+      `> typed after \`/${commandName}\` (or after the skill name in their prompt); when nothing follows the command, the`,
+      `> arguments are empty.`,
+      '',
+      '',
+    ].join('\n');
+    body = `\n${note}${body.replace(/^\n+/, '')}`;
+    adaptations.push('arguments');
+  }
+
+  return { text: `---\n${frontmatter}\n---\n${body}`, adaptations };
+}
+
+/**
  * Copy every source skill to `.github/skills/<name>/`. SKILL.md is byte-identical to the source
- * unless it names a `${CLAUDE_PLUGIN_ROOT}` path, which is rewritten (rewritePluginRoot) and
- * nothing else. The skill's `references/`, `reference/` and `scripts/` directories, its
+ * unless it names a `${CLAUDE_PLUGIN_ROOT}` path, which is rewritten (rewritePluginRoot), or
+ * needs one of the two Copilot adaptations (adaptSkillForCopilot), and nothing else. The
+ * skill's `references/`, `reference/` and `scripts/` directories, its
  * `REFERENCE.md` and its `adapter.yaml` ship with it, byte for byte: those are what a SKILL.md
  * names by relative path. Templates, examples, fixtures and tests stay behind.
  */
@@ -412,14 +456,19 @@ function copySkills(output, { packagesDir, rootDir = ROOT, skillByCommand }) {
   const skills = discoverSkills(packagesDir);
   const vendor = new Set();
   const rewritten = [];
+  const adapted = new Map();
+  const commandBySkill = new Map();
+  for (const [cmd, skillName] of skillByCommand || []) commandBySkill.set(skillName, `ensemble-${cmd}`);
   for (const skill of skills) {
     const data = checkSkill(skill, rootDir);
     skill.description = data.description.trim().replace(/\s+/g, ' ');
     const destDir = `${LAYOUT.skills}/${skill.name}`;
     const source = normalizeLineEndings(readFile(skill.skillFile));
-    const { text, needsVendor } = rewritePluginRoot(source, skill.pkg, skillByCommand);
-    if (text !== source) rewritten.push(skill.name);
+    const { text: rewrittenText, needsVendor } = rewritePluginRoot(source, skill.pkg, skillByCommand);
+    if (rewrittenText !== source) rewritten.push(skill.name);
     for (const p of needsVendor) vendor.add(p);
+    const { text, adaptations } = adaptSkillForCopilot(rewrittenText, commandBySkill.get(skill.name) || skill.name);
+    if (adaptations.length) adapted.set(skill.name, adaptations);
     output.bytes(`${destDir}/SKILL.md`, Buffer.from(text, 'utf-8'));
 
     for (const entry of fs.readdirSync(skill.dir).sort()) {
@@ -444,7 +493,7 @@ function copySkills(output, { packagesDir, rootDir = ROOT, skillByCommand }) {
       }
     }
   }
-  return { skills, vendor, rewritten };
+  return { skills, vendor, rewritten, adapted };
 }
 
 // ---------------------------------------------------------------------------
@@ -889,7 +938,12 @@ function generate(options) {
     },
     agents: agentResult.agents.map((a) => ({ name: a.name, package: a.pkg, tools: a.tools, partialTools: a.partialTools, droppedTools: a.droppedTools })),
     prompts: prompts.map((p) => ({ command: p.command, skill: p.skill, hidden: p.hidden, file: p.file })),
-    skills: skillResult.skills.map((s) => ({ name: s.name, package: s.pkg, rewrittenPluginRoot: skillResult.rewritten.includes(s.name) })),
+    skills: skillResult.skills.map((s) => ({
+      name: s.name,
+      package: s.pkg,
+      rewrittenPluginRoot: skillResult.rewritten.includes(s.name),
+      copilotAdaptations: skillResult.adapted.get(s.name) || [],
+    })),
     hooks: { translated: hookResult.translated, partial: hookResult.partial, unsupported: hookResult.unsupported },
     vendored,
     pluginOnly: [...PLUGIN_ONLY_ENTRIES].sort(),
@@ -960,6 +1014,7 @@ module.exports = {
   Output,
   discoverSkills,
   rewritePluginRoot,
+  adaptSkillForCopilot,
   translateTools,
   translateMatcher,
   adapterCommands,

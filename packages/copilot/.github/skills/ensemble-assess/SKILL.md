@@ -7,10 +7,14 @@ description: >-
   through its leaf skill instead of the full parallel assessment. Passes the
   rest of $ARGUMENTS through unchanged and does not re-implement any assessment
   logic.
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-assess` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
+
 <!-- Command: ensemble-assess | Version: 1.0.0 -->
 <!-- Description: Dispatch to a repository, team, config, or report assessment by keyword; repo --only <dimension> runs a single dimension -->
 

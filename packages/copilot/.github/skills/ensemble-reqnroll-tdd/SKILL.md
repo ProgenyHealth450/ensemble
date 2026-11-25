@@ -1,7 +1,6 @@
 ---
 name: ensemble-reqnroll-tdd
 description: "Drive PRD acceptance criteria to green via an outside-in, red-gated Reqnroll + xUnit test-first loop"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: testing

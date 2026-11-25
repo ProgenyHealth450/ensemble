@@ -1,7 +1,6 @@
 ---
 name: ensemble-sessionlog
 description: "Save a structured session transcript to SessionLogs with key decisions, commands, and resolutions"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: documentation

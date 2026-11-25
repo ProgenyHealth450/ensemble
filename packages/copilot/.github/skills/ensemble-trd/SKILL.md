@@ -1,11 +1,14 @@
 ---
 name: ensemble-trd
 description: "Dispatch to a TRD-authoring, analysis, or implementation subcommand by keyword"
-disable-model-invocation: true
 metadata:
   version: "1.1.0"
   category: planning
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-trd` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Thin routing layer over the existing TRD-adjacent commands (authoring, refinement,
 beads-driven implementation, and the cross-artifact analysis/validation/verification/

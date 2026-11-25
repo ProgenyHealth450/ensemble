@@ -1,7 +1,6 @@
 ---
 name: ensemble-release
 description: "Automated release workflow orchestration with quality gates, smoke test integration,\nand deployment coordination. Supports standard, hotfix, and rollback release types.\n"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: deployment

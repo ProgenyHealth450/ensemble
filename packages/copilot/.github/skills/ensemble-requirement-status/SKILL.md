@@ -1,11 +1,14 @@
 ---
 name: ensemble-requirement-status
 description: "On-demand requirement satisfaction report — TRD checkbox rollups plus bead status and req-verified tokens"
-disable-model-invocation: true
 metadata:
   version: "3.0.0"
   category: implementation
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-requirement-status` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Report each requirement as SATISFIED, IN_PROGRESS, PENDING or NOT_PLANNED, plus checkbox completion
 by phase. Beads are optional; without them the TRD's `- [x]` checkboxes are the evidence.

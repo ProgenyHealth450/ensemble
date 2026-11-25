@@ -1,7 +1,6 @@
 ---
 name: ensemble-reinstall-plugins
 description: "Force-refresh installed plugins by uninstalling and reinstalling them, picking up marketplace content that version-gated updates miss"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: configuration

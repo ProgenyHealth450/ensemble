@@ -1,7 +1,6 @@
 ---
 name: ensemble-fold-prompt
 description: "Optimize CLAUDE.md for token efficiency, standards discovery, and progressive context loading"
-disable-model-invocation: true
 metadata:
   version: "2.0.1"
   category: analysis

@@ -1,7 +1,6 @@
 ---
 name: ensemble-retro
 description: "Post-release retrospective - estimate accuracy, PRD success-metric status, incidents, and proposed follow-ups"
-disable-model-invocation: true
 metadata:
   version: "2.0.0"
   category: planning

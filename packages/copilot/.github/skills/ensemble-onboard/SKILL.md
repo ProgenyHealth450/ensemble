@@ -1,7 +1,6 @@
 ---
 name: ensemble-onboard
 description: "Onboard onto an existing (brownfield) codebase - architecture overview, exact build/test/lint commands, hotspots, optional debt backlog"
-disable-model-invocation: true
 metadata:
   version: "2.0.0"
   category: analysis

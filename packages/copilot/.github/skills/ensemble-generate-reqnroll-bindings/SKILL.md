@@ -1,7 +1,6 @@
 ---
 name: ensemble-generate-reqnroll-bindings
 description: "Scaffold a runnable Reqnroll + xUnit test project (features, step stubs, project files) from a PRD"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: testing

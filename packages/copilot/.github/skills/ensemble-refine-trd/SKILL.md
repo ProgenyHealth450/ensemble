@@ -1,11 +1,14 @@
 ---
 name: ensemble-refine-trd
 description: "Refine and enhance existing TRD with stakeholder feedback and additional detail"
-disable-model-invocation: true
 metadata:
   version: "2.7.0"
   category: planning
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-refine-trd` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Refine an existing TRD from stakeholder feedback, research, or identified gaps, preserving version history, traceability, and Design Readiness scoring.
 

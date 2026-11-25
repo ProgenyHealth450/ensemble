@@ -573,612 +573,825 @@
     {
       "name": "a11y-perf-checks",
       "package": "e2e-testing",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "act-local-ci",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-ci-local-act",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-container-deploy-docker-kubectl",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-e2e-quality-playwright",
       "package": "e2e-testing",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-host-azure-devops",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-host-github",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-iac-terraform",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-lint-reviewdog",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-package-runner-npm",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-platform-cloud-aws",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-review-coderabbit",
       "package": "quality",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-test-runner-default",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-tracker-azure-boards",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-tracker-beads",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-tracker-jira",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-tracker-kata",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-workflow-git-town",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-workflow-plain-git",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "adapter-worktree-plain-git",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "ai-readiness-diagnostic-report",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "anthropic",
       "package": "ai",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "architecture-overview-report",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-ai-readiness",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-architect",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-cicd",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-code-quality",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-config",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-purpose",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-repo",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-security",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-team",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-team-dimension",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assess-testing",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assessment-report-suite",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "assessment-scoring-conflation-audit",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "aws",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "blazor",
       "package": "blazor",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "changelog-generator",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "completion-verification",
       "package": "development",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": []
     },
     {
       "name": "detect-stack",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "dotnet",
       "package": "dotnet",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "ensemble-analyze-complexity",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-analyze-requirements",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-assess",
       "package": "assessment",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-author-playwright-tests",
       "package": "e2e-testing",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-beads-build",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-beads-build-wave",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "ensemble-check-binding-drift",
       "package": "product",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-check-feature-drift",
       "package": "product",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-configure-team",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-create-prd",
       "package": "product",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-create-trd",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-discover-standards",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-feature",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-fix-issue",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-fold-prompt",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-generate-feature-tests",
       "package": "product",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-generate-reqnroll-bindings",
       "package": "product",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-implement-bead",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-implement-trd-tasks",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-inject-standards",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-issue",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-list-issue",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-new-feature",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-onboard",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-pr-merge",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-prd",
       "package": "product",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-refine-prd",
       "package": "product",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-refine-trd",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-reinstall-plugins",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-release",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-reqnroll",
       "package": "product",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-reqnroll-tdd",
       "package": "product",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-requirement-status",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-retro",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-sessionlog",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-standards",
       "package": "core",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-trd",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
     },
     {
       "name": "ensemble-trd-dependency-graph",
       "package": "development",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-validate-requirements",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "ensemble-verify-requirements",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
     },
     {
       "name": "exunit",
       "package": "exunit",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "flake-reproduction",
       "package": "quality",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "flyio",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "git-town",
       "package": "git",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "helm",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "implement-trd-tasks-reference",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "incident-triage",
       "package": "quality",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "jest",
       "package": "jest",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "jira",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "kubernetes",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "langgraph",
       "package": "ai",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "linear",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "local-ci-gate",
       "package": "development",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": []
     },
     {
       "name": "nestjs",
       "package": "nestjs",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "openai",
       "package": "ai",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "perplexity",
       "package": "ai",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "phoenix",
       "package": "phoenix",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pr-merge-trace",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pr-review-cycle",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pr-review-eval",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pr-review-explainer",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pr-review-remediation",
       "package": "quality",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pr-review-request",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pr-review-sweep",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "pytest",
       "package": "pytest",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "rails",
       "package": "rails",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "railway",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "react",
       "package": "react",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "reqnroll",
       "package": "reqnroll",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "rspec",
       "package": "rspec",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "safe-migration",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "smoke-test-runner",
       "package": "e2e-testing",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "staleness-gate",
       "package": "development",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "supabase",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "threat-model",
       "package": "quality",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "tool-path-resolution",
       "package": "development",
-      "rewrittenPluginRoot": true
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": []
     },
     {
       "name": "vercel",
       "package": "infrastructure",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "weaviate",
       "package": "ai",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "writing-playwright-tests",
       "package": "e2e-testing",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     },
     {
       "name": "xunit",
       "package": "xunit",
-      "rewrittenPluginRoot": false
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
     }
   ],
   "hooks": {

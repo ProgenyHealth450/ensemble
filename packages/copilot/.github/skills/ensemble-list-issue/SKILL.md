@@ -1,11 +1,14 @@
 ---
 name: ensemble-list-issue
 description: "List open Beads issues for triage via the toolchain-cli tracker abstraction (tracker.list / work-graph.plan)"
-disable-model-invocation: true
 metadata:
   version: "2.0.0"
   category: implementation
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-list-issue` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Thin passthrough with no ensemble-specific workflow: list and rank tracker issues
 through the toolchain-cli tracker/work-graph capability abstraction. Integration section.

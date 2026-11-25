@@ -1,7 +1,6 @@
 ---
 name: ensemble-configure-team
 description: "Analyze TRD complexity and auto-configure team roles, agent assignments, and marketplace plugins"
-disable-model-invocation: true
 metadata:
   version: "1.1.5"
   category: planning

@@ -1,11 +1,14 @@
 ---
 name: ensemble-inject-standards
 description: "Selectively inject relevant standards from standards/index.yml into agent context based on current task"
-disable-model-invocation: true
 metadata:
   version: "1.0.0"
   category: implementation
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-inject-standards` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Read the project standards index and emit a compact, task-relevant subset of coding
 conventions to stdout for immediate use by the current agent context. Rather than

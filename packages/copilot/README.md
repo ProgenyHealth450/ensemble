@@ -80,7 +80,7 @@ The installer copies the files listed in `.github/ensemble/manifest.json` into t
 | Copilot CLI | `/ensemble-<command>` (skill) | `/agent`, `--agent <id>` | by description or `/<skill>` |
 | Copilot in the cloud | not available | agent picker | by description |
 
-A command is a skill named `ensemble-<command>`, shipped with `disable-model-invocation: true`, so VS Code and Copilot CLI list it as a slash command and never load it on their own. The prompt file of the same name exists for VS Code's Local harness only; VS Code documents that harness as deprecated, with removal planned for February 2027, and Copilot CLI and the cloud agent do not read prompt files. The hand-authored `/ensemble:init-project` has no YAML source and is not generated, as for Pi.
+A command is a skill named `ensemble-<command>`; VS Code and Copilot CLI list every skill as a slash command. Two things change in the shipped `SKILL.md` and nowhere else: the source's `disable-model-invocation: true` is dropped, because Copilot CLI answers `/<skill> text` by having the model call its `skill` tool and the flag makes that call fail (`Skill model invocation disabled`); and a skill that uses `$ARGUMENTS`, which no Copilot surface substitutes, gets a note under its frontmatter that defines the placeholder as the text typed after the slash command. The prompt file of the same name exists for VS Code's Local harness only; VS Code documents that harness as deprecated, with removal planned for February 2027, and Copilot CLI and the cloud agent do not read prompt files. The hand-authored `/ensemble:init-project` has no YAML source and is not generated, as for Pi.
 
 Paths in the generated files (`.github/skills/...`, `.github/ensemble/lib/...`) are relative to the repository after a project install and to the plugin directory after a plugin install; `copilot-instructions.md` and every agent say so.
 
@@ -131,7 +131,8 @@ Hook commands locate the adapter under `COPILOT_PLUGIN_ROOT` when the package ru
 
 ## Known gaps
 
-- Nothing in this package has been run on a live Copilot CLI, VS Code or cloud agent yet; the formats come from the GitHub and VS Code documentation named in the TRD.
+- Only Copilot CLI has run this package so far, on a free plan: the plugin installs, the skill appears as `/ensemble-copilot:ensemble-create-prd`, and the two skill adaptations above came out of that run. VS Code and the cloud agent are not verified.
+- The model may now load a command skill on its own when its description matches, since the flag that prevented it cannot ship. Claude Code keeps the flag through the source skill.
 - Prompt files are VS Code Local-harness only and deprecated there; the skills carry the slash commands elsewhere. On VS Code the prompt file and the skill answer to the same `/ensemble-<command>` name.
 - Ensemble ships no MCP servers, so no MCP configuration is generated.
 - `copilot-instructions.md` replaces a project's own file under `--force`; there is no merge.

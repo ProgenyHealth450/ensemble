@@ -1,11 +1,14 @@
 ---
 name: ensemble-create-prd
 description: "Create a comprehensive Product Requirements Document (PRD) through structured elicitation, contextual research and adversarial self-review, or from a meeting summary with --from-meeting. Use when the user wants to write, draft or spec a PRD, product requirements or a feature specification, even if they do not say \"PRD\". Adapts depth from solo developer to enterprise scale and runs an Implementation Readiness Gate before saving."
-disable-model-invocation: true
 metadata:
   version: "2.7.0"
   category: planning
 ---
+
+> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
+> typed after `/ensemble-create-prd` (or after the skill name in their prompt); when nothing follows the command, the
+> arguments are empty.
 
 Create a comprehensive Product Requirements Document (PRD) through structured elicitation,
 contextual research, and adversarial self-review. Adapts depth to project scale (solo dev

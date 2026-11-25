@@ -1,7 +1,6 @@
 ---
 name: ensemble-analyze-complexity
 description: "Score work complexity and choose an adaptive Ensemble planning route"
-disable-model-invocation: true
 metadata:
   version: "1.1.0"
   category: planning
