@@ -1,0 +1,22 @@
+{
+  "name": "ensemble-copilot",
+  "version": "1.0.0",
+  "description": "GitHub Copilot runtime support - translates Ensemble agents, commands, skills and hooks into the .github/ Copilot customization layout",
+  "author": {
+    "name": "Sunstone Partners",
+    "email": "info@sunstonepartners.com"
+  },
+  "homepage": "https://github.com/Sunstone-Partners/ensemble/tree/main/packages/copilot",
+  "repository": "https://github.com/Sunstone-Partners/ensemble.git",
+  "license": "Apache-2.0",
+  "keywords": [
+    "copilot",
+    "github-copilot",
+    "ensemble",
+    "ai-agents",
+    "translation"
+  ],
+  "agents": "./.github/agents",
+  "skills": "./.github/skills",
+  "hooks": "./.github/hooks/ensemble.json"
+}

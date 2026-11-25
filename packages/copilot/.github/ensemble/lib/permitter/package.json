@@ -1,0 +1,7 @@
+{
+  "name": "@sunstone-partners/ensemble-copilot-vendor-permitter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runtime files of packages/permitter vendored by scripts/generate-copilot/index.js; run npm install here to resolve the dependencies outside the monorepo.",
+  "dependencies": {}
+}

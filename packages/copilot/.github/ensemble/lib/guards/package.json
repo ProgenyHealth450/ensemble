@@ -1,0 +1,7 @@
+{
+  "name": "@sunstone-partners/ensemble-copilot-vendor-guards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runtime files of packages/guards vendored by scripts/generate-copilot/index.js; run npm install here to resolve the dependencies outside the monorepo.",
+  "dependencies": {}
+}
