@@ -192,24 +192,28 @@ Skip this whole section if you installed from the marketplace. Everything above 
 clone, no Node, and no `npm`. This applies only if you cloned `ensemble` to work on the
 plugins themselves.
 
-A `git pull` updates tracked files only. Two things it never updates:
-
-**Dependencies.** When the pull's output mentions `package-lock.json`:
+Follow [FORK-CONTRIBUTING.md](FORK-CONTRIBUTING.md). Its first step copies it into your
+clone as `CLAUDE.local.md`, so Claude Code sessions there know the branch rules, the PR
+target and the Windows pitfalls:
 
 ```
-npm ci --legacy-peer-deps
+git show origin/automation:FORK-CONTRIBUTING.md > CLAUDE.local.md
 ```
 
-Skipping it shows up as test failures that look unrelated to the pull.
-
-Nothing in the repo needs a build before use: `npm run generate:pi` builds `packages/pi`
-itself.
+Repeat that line whenever FORK-CONTRIBUTING.md changes.
 
 ## Don't
 
-**Don't install `ensemble-full`.** It installs successfully but its skills and library
-code arrive as unusable placeholder files on Windows. Install the individual plugins
-above.
+**Don't install `ensemble-full` unless your machine creates real symlinks.** It is built
+from symlinks into the other packages. Without symlink support it still installs, but its
+skills and library code arrive as one-line placeholder files and do nothing. It works
+only when both of these are true:
+
+- Windows **Developer Mode** is on (Settings → System → For developers).
+- `git config --system core.symlinks` prints `true`. The Git for Windows installer's
+  "Enable symbolic links" option sets it.
+
+If either is missing, or you aren't sure, install the individual plugins above.
 
 **Don't install with `-s project`.** User scope already applies in every repo, and a
 project copy drifts and gets missed by `/ensemble:reinstall-plugins`.

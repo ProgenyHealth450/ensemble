@@ -4,8 +4,9 @@ A **distribution mirror** of [Sunstone-Partners/ensemble](https://github.com/Sun
 not a place where ensemble is developed. Contributions go upstream; this fork exists so the
 ProgenyHealth team has a ref it controls to install plugins from.
 
-You are on `automation`, the default branch, which holds only this README and the sync workflow.
-The interesting refs are below.
+You are on `automation`, the default branch. It holds no ensemble code: only this README, the
+sync workflow, [TEAM-SETUP.md](TEAM-SETUP.md) and [FORK-CONTRIBUTING.md](FORK-CONTRIBUTING.md).
+That is why GitHub shows it as far behind upstream. The interesting refs are below.
 
 ## Refs
 
@@ -14,11 +15,13 @@ The interesting refs are below.
 | `stable` | What the team's plugin marketplace clones. Byte-identical to some vetted upstream commit. | The sync workflow, only after the Windows gate passes |
 | `main` | Byte-pure mirror of upstream `main`. Base for `feature/*` branches. | The sync workflow (fast-forward only) — **never commit here** |
 | `dev` | Dogfooding: `main` plus every open PR, **rebuilt** each run. | The sync workflow — **never commit here**, a rebuild discards it |
-| `feature/*` | Real contributions. Cut from `main`, PR'd to **Sunstone-Partners/ensemble**, never merged here. | Contributors |
+| `feature/*` | Real contributions. Cut from upstream `dev`, PR'd to **Sunstone-Partners/ensemble** `dev`, never merged here. | Contributors |
 
 **Installing or updating the plugins? See [TEAM-SETUP.md](TEAM-SETUP.md)** — the steps
 everyone should follow. The reasoning behind the ref topology lives here; that file is
 just the procedure.
+
+**Working on the plugins themselves? See [FORK-CONTRIBUTING.md](FORK-CONTRIBUTING.md).**
 
 Install from an explicit ref — `#stable` for normal use, `#dev` only for deliberate
 dogfooding of work that has not merged upstream. Do not add the marketplace without a
