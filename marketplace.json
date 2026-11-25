@@ -487,6 +487,24 @@
       }
     },
     {
+      "name": "ensemble-copilot",
+      "version": "1.0.0",
+      "source": "./packages/copilot",
+      "description": "GitHub Copilot runtime support - translates ensemble artifacts into the .github/ Copilot customization layout (agents, prompt files, skills, hooks)",
+      "category": "core",
+      "tags": [
+        "copilot",
+        "github-copilot",
+        "translation",
+        "runtime",
+        "plugin"
+      ],
+      "author": {
+        "name": "Sunstone Partners",
+        "email": "info@sunstonepartners.com"
+      }
+    },
+    {
       "name": "ensemble-codex",
       "version": "6.0.10",
       "source": "./packages/codex",
