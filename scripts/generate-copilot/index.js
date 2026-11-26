@@ -404,15 +404,20 @@ function checkSkill(skill, rootDir) {
 /**
  * Adapt one SKILL.md to what Copilot runs. Two edits, each applied only when it is needed:
  *
- *   1. `disable-model-invocation` is dropped from the frontmatter. Copilot CLI turns
- *      `/<skill> text` into a prompt that the model answers by calling its `skill` tool, and the
- *      flag makes that call fail ("Skill model invocation disabled: <skill>"), so a command skill
- *      shipped with the flag cannot run on the CLI at all. Without it, VS Code and the CLI still
- *      list the skill as a slash command; the model may also load it by description.
- *   2. `$ARGUMENTS` is not substituted by any Copilot surface (Claude Code does it; the Agent
- *      Skills spec defines no placeholder). A skill that uses it gets a note under the frontmatter
- *      that defines the placeholder as the text after the slash command, so the model does not
- *      read it as empty and halt.
+ *   1. `disable-model-invocation` is dropped from the frontmatter. On Copilot CLI the flag only
+ *      blocks the model's own `skill` tool call ("Skill model invocation disabled: <skill>"); a
+ *      slash command injects the skill as <skill-context> regardless. But a skill named in prose
+ *      ("use the ensemble-create-prd skill: ...") is loaded through that tool call, so with the
+ *      flag the prose form fails, and the model wastes a turn on the refused call after a slash
+ *      command too. Without it, VS Code and the CLI still list the skill as a slash command; the
+ *      model may also load it by description.
+ *   2. `$ARGUMENTS`: Copilot CLI substitutes the text after the slash command for every
+ *      occurrence inside the skill body (observed on CLI 1.0.114), but a sentence such as "if no
+ *      description was passed as arguments" has no placeholder, so a small model cannot tell that
+ *      arguments arrived and halts. The note under the frontmatter states the arguments once, at
+ *      the top, through the same placeholder. On a surface that does not substitute, the note
+ *      says so and falls back to the text after the command. The placeholder appears once in the
+ *      note, so a substituted note never contradicts itself.
  *
  * Returns the text and the list of adaptations applied (`'model-invocation'`, `'arguments'`).
  */
@@ -431,9 +436,10 @@ function adaptSkillForCopilot(text, commandName) {
 
   if (/\$ARGUMENTS\b/.test(body)) {
     const note = [
-      `> GitHub Copilot does not substitute \`$ARGUMENTS\`. Wherever this skill says \`$ARGUMENTS\`, use the text the user`,
-      `> typed after \`/${commandName}\` (or after the skill name in their prompt); when nothing follows the command, the`,
-      `> arguments are empty.`,
+      `> Arguments for this run: $ARGUMENTS`,
+      `> That is the text the user typed after \`/${commandName}\`, or after the skill name in their prompt. If the line`,
+      `> above still shows a dollar-sign placeholder, nothing was substituted: use the text after the command instead.`,
+      `> If it is empty, the user passed no arguments.`,
       '',
       '',
     ].join('\n');

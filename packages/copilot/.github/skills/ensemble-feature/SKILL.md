@@ -6,9 +6,10 @@ metadata:
   category: implementation
 ---
 
-> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
-> typed after `/ensemble-feature` (or after the skill name in their prompt); when nothing follows the command, the
-> arguments are empty.
+> Arguments for this run: $ARGUMENTS
+> That is the text the user typed after `/ensemble-feature`, or after the skill name in their prompt. If the line
+> above still shows a dollar-sign placeholder, nothing was substituted: use the text after the command instead.
+> If it is empty, the user passed no arguments.
 
 Single canonical front door for the feature lifecycle. Thin routing layer over the
 existing resumable, checkpointed `/ensemble:new-feature` workflow -- "new" starts a

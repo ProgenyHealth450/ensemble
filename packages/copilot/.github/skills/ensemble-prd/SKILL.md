@@ -6,9 +6,10 @@ metadata:
   category: planning
 ---
 
-> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
-> typed after `/ensemble-prd` (or after the skill name in their prompt); when nothing follows the command, the
-> arguments are empty.
+> Arguments for this run: $ARGUMENTS
+> That is the text the user typed after `/ensemble-prd`, or after the skill name in their prompt. If the line
+> above still shows a dollar-sign placeholder, nothing was substituted: use the text after the command instead.
+> If it is empty, the user passed no arguments.
 
 Thin routing layer over the existing create-prd / refine-prd commands. Reads and
 follows the matching sibling command's own SKILL.md, passing

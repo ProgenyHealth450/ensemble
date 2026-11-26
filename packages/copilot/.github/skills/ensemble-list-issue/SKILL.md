@@ -6,9 +6,10 @@ metadata:
   category: implementation
 ---
 
-> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
-> typed after `/ensemble-list-issue` (or after the skill name in their prompt); when nothing follows the command, the
-> arguments are empty.
+> Arguments for this run: $ARGUMENTS
+> That is the text the user typed after `/ensemble-list-issue`, or after the skill name in their prompt. If the line
+> above still shows a dollar-sign placeholder, nothing was substituted: use the text after the command instead.
+> If it is empty, the user passed no arguments.
 
 Thin passthrough with no ensemble-specific workflow: list and rank tracker issues
 through the toolchain-cli tracker/work-graph capability abstraction. Integration section.

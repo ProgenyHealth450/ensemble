@@ -6,9 +6,10 @@ metadata:
   category: implementation
 ---
 
-> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
-> typed after `/ensemble-inject-standards` (or after the skill name in their prompt); when nothing follows the command, the
-> arguments are empty.
+> Arguments for this run: $ARGUMENTS
+> That is the text the user typed after `/ensemble-inject-standards`, or after the skill name in their prompt. If the line
+> above still shows a dollar-sign placeholder, nothing was substituted: use the text after the command instead.
+> If it is empty, the user passed no arguments.
 
 Read the project standards index and emit a compact, task-relevant subset of coding
 conventions to stdout for immediate use by the current agent context. Rather than

@@ -11,9 +11,10 @@ metadata:
   version: "1.0.0"
 ---
 
-> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user
-> typed after `/ensemble-assess` (or after the skill name in their prompt); when nothing follows the command, the
-> arguments are empty.
+> Arguments for this run: $ARGUMENTS
+> That is the text the user typed after `/ensemble-assess`, or after the skill name in their prompt. If the line
+> above still shows a dollar-sign placeholder, nothing was substituted: use the text after the command instead.
+> If it is empty, the user passed no arguments.
 
 <!-- Command: ensemble-assess | Version: 1.0.0 -->
 <!-- Description: Dispatch to a repository, team, config, or report assessment by keyword; repo --only <dimension> runs a single dimension -->

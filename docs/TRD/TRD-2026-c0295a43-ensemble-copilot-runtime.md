@@ -101,8 +101,8 @@ Unresolved:
 | `name` | required, lowercase with hyphens, must equal the directory in VS Code |
 | `name` length | 64 characters (VS Code) |
 | `description` | required; 1,024 characters (VS Code) |
-| `disable-model-invocation: true` | slash command only (VS Code); on Copilot CLI it blocks the `skill` tool call that `/<skill>` itself makes, so the generator drops it |
-| `$ARGUMENTS` | not substituted on any surface; the generator prepends a note that defines it |
+| `disable-model-invocation: true` | slash command only (VS Code); on Copilot CLI a slash command injects the skill anyway, the flag only refuses the model's `skill` tool call, so the generator drops it |
+| `$ARGUMENTS` | Copilot CLI substitutes the text after the slash command for every occurrence (observed, CLI 1.0.114); the generator prepends a note stating it once |
 | Explicit invocation | `/<skill-name>` in VS Code and Copilot CLI |
 | Extra files | auto-discovered in the skill directory; VS Code loads only referenced files |
 | Surfaces | VS Code, Visual Studio, GitHub.com, Copilot CLI; JetBrains preview |
@@ -919,7 +919,7 @@ Constitution compliance: passed (`docs/standards/constitution.md`, Non-Negotiabl
 | Version | Date | Changes |
 |---|---|---|
 | 1.0.0 | 2026-11-25 | Initial TRD written against the implemented branch, 27 tasks with paired tests, all done |
-| 1.0.1 | 2026-11-25 | First live Copilot CLI run (free plan): shipped skills drop `disable-model-invocation` and define `$ARGUMENTS`; research table updated |
+| 1.0.1 | 2026-11-25 | First live Copilot CLI run (free plan): shipped skills drop `disable-model-invocation` and state `$ARGUMENTS` once at the top; research table updated |
 
 ## Evidence
 

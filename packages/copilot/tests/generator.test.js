@@ -172,7 +172,7 @@ describe('copied skills', () => {
     }
   });
 
-  test('every shipped skill that uses $ARGUMENTS defines it for Copilot right under the frontmatter, naming its slash command', () => {
+  test('every shipped skill that uses $ARGUMENTS states the arguments once right under the frontmatter, naming its slash command', () => {
     const manifest = readJson(path.join(OUTPUT_DIR, LAYOUT.manifest));
     const commandOf = new Map(manifest.prompts.map((p) => [p.skill, p.command]));
     let count = 0;
@@ -180,21 +180,22 @@ describe('copied skills', () => {
       const { body } = frontmatterOf(path.join(OUTPUT_DIR, LAYOUT.skills, name, 'SKILL.md'));
       if (!/\$ARGUMENTS\b/.test(body)) continue;
       count += 1;
-      const note = `> GitHub Copilot does not substitute \`$ARGUMENTS\`. Wherever this skill says \`$ARGUMENTS\`, use the text the user\n> typed after \`/${commandOf.get(name) || name}\``;
+      const note = `> Arguments for this run: $ARGUMENTS\n> That is the text the user typed after \`/${commandOf.get(name) || name}\`, or after the skill name in their prompt.`;
       expect({ name, startsWithNote: body.replace(/^\n+/, '').startsWith(note) }).toEqual({ name, startsWithNote: true });
-      expect({ name, blankLineAfterNote: /> arguments are empty\.\n\n[^\n>]/.test(body) }).toEqual({ name, blankLineAfterNote: true });
+      expect({ name, blankLineAfterNote: /> If it is empty, the user passed no arguments\.\n\n[^\n>]/.test(body) }).toEqual({ name, blankLineAfterNote: true });
+      expect({ name, placeholderOnceInNote: (body.slice(0, body.indexOf('\n\n', 2)).match(/\$ARGUMENTS/g) || []).length }).toEqual({ name, placeholderOnceInNote: 1 });
     }
     expect(count).toBeGreaterThan(0);
   });
 
-  test('adaptSkillForCopilot unit: drops the flag, defines $ARGUMENTS once, leaves other skills untouched', () => {
+  test('adaptSkillForCopilot unit: drops the flag, states the arguments once, leaves other skills untouched', () => {
     const plain = '---\nname: x\ndescription: d\n---\n\nBody.\n';
     expect(generator.adaptSkillForCopilot(plain, 'x')).toEqual({ text: plain, adaptations: [] });
     const flagged = '---\nname: x\ndescription: d\ndisable-model-invocation: true\nmetadata:\n  version: "1"\n---\n\nUse $ARGUMENTS here.\n';
     const result = generator.adaptSkillForCopilot(flagged, 'ensemble-x');
     expect(result.adaptations).toEqual(['model-invocation', 'arguments']);
     expect(result.text).toBe(
-      '---\nname: x\ndescription: d\nmetadata:\n  version: "1"\n---\n\n> GitHub Copilot does not substitute `$ARGUMENTS`. Wherever this skill says `$ARGUMENTS`, use the text the user\n> typed after `/ensemble-x` (or after the skill name in their prompt); when nothing follows the command, the\n> arguments are empty.\n\nUse $ARGUMENTS here.\n'
+      '---\nname: x\ndescription: d\nmetadata:\n  version: "1"\n---\n\n> Arguments for this run: $ARGUMENTS\n> That is the text the user typed after `/ensemble-x`, or after the skill name in their prompt. If the line\n> above still shows a dollar-sign placeholder, nothing was substituted: use the text after the command instead.\n> If it is empty, the user passed no arguments.\n\nUse $ARGUMENTS here.\n'
     );
     const again = generator.adaptSkillForCopilot(result.text, 'ensemble-x');
     expect(again.adaptations).toEqual(['arguments']);
