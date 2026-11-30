@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Regenerated `AGENTS.md` to list the new `ensemble-copilot` runtime package from `marketplace.json`.
+
 ### Fixed
 - Regenerated the `adapter-tracker-beads` manifest for the optional `labels` and `description` in `tracker.show`.
 - Regenerated `ensemble-beads-build-wave` for the switch from `disable-model-invocation: true` to `user-invocable: false`.

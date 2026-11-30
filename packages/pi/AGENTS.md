@@ -9,6 +9,7 @@ Ensemble is a monorepo of plugin packages under `packages/`. Runtime packages (p
 - `ensemble-agent-core` - Shared, stage-agnostic run-index I/O primitives for the new-feature and fix-issue resumable workflows (npm library, no Claude Code skills/agents/commands)
 - `ensemble-ai` - AI SDK skills for OpenAI, and other AI providers for Claude Code
 - `ensemble-blazor` - Blazor frontend skills: Server and WebAssembly components, Razor, Fluent UI
+- `ensemble-copilot` - GitHub Copilot runtime support - translates ensemble artifacts into the .github/ Copilot customization layout (agents, prompt files, skills, hooks)
 - `ensemble-core` - Core orchestration and utilities for ensemble ecosystem
 - `ensemble-development` - Development agents for frontend/backend implementation
 - `ensemble-dotnet` - .NET backend development agents and skills (ASP.NET Core, Wolverine, MartenDB, CQRS/Event Sourcing)
