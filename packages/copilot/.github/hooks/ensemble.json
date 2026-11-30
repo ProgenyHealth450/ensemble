@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "hooks": {
+    "agentStop": [
+      {
+        "type": "command",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"Stop\" \"\" 'node \".github/ensemble/lib/guards/hooks/stop-gate.js\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"Stop\" \"\" 'node \".github/ensemble/lib/guards/hooks/stop-gate.js\"'; exit 0",
+        "timeoutSec": 600
+      },
+      {
+        "type": "command",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"Stop\" \"\" 'node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"Stop\" \"\" 'node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"'; exit 0",
+        "timeoutSec": 60
+      }
+    ],
+    "permissionRequest": [
+      {
+        "type": "command",
+        "matcher": "bash|powershell|shell|execute|mcp__.*",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"PermissionRequest\" \"Bash|mcp__.*\" '.github/ensemble/lib/permitter/hooks/permitter.js' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"PermissionRequest\" \"Bash|mcp__.*\" '.github/ensemble/lib/permitter/hooks/permitter.js'; exit 0",
+        "timeoutSec": 100
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "matcher": "skill|task",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"PostToolUse\" \"Skill|Task|Agent\" 'node \".github/ensemble/lib/telemetry/hooks/record.js\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"PostToolUse\" \"Skill|Task|Agent\" 'node \".github/ensemble/lib/telemetry/hooks/record.js\"'; exit 0",
+        "timeoutSec": 5
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "bash|powershell|shell|execute",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"PreToolUse\" \"Bash\" 'node \".github/ensemble/lib/guards/hooks/pre-bash.js\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"PreToolUse\" \"Bash\" 'node \".github/ensemble/lib/guards/hooks/pre-bash.js\"'; exit 0",
+        "timeoutSec": 10
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"SessionEnd\" \"\" 'node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"SessionEnd\" \"\" 'node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"'; exit 0",
+        "timeoutSec": 60
+      }
+    ],
+    "subagentStop": [
+      {
+        "type": "command",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"SubagentStop\" \"\" 'node \".github/ensemble/lib/guards/hooks/stop-gate.js\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"SubagentStop\" \"\" 'node \".github/ensemble/lib/guards/hooks/stop-gate.js\"'; exit 0",
+        "timeoutSec": 600
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"UserPromptSubmit\" \"\" 'node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"UserPromptSubmit\" \"\" 'node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"'; exit 0",
+        "timeoutSec": 60
+      },
+      {
+        "type": "command",
+        "bash": "node \"${COPILOT_PLUGIN_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}/.github/ensemble/hook-adapter.js\" \"UserPromptSubmit\" \"\" 'node \".github/ensemble/lib/telemetry/hooks/record.js\"' || exit 0",
+        "powershell": "& node \"$(if ($env:COPILOT_PLUGIN_ROOT) { $env:COPILOT_PLUGIN_ROOT } elseif ($r = git rev-parse --show-toplevel 2>$null) { $r } else { '.' })/.github/ensemble/hook-adapter.js\" \"UserPromptSubmit\" \"\" 'node \".github/ensemble/lib/telemetry/hooks/record.js\"'; exit 0",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

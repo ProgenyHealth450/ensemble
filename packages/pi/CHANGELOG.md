@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Preserve explicitly declared `Task` as native `task` in generated agents so OMP orchestrators can delegate, without granting delegation to agents whose source does not declare it.
 
 ### Changed
+- Regenerated `AGENTS.md` to list the new `ensemble-copilot` runtime package from `marketplace.json`.
 - README: "Model tiers and OMP roles" now says that the optional `@sunstone-partners/ensemble-pi-extension` reports an unset tier role (a once-per-session warning when the agent falls back, a refused spawn when nothing resolves), and that OMP stays quiet without it.
 
 ### Security

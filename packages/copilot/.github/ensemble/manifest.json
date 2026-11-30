@@ -1,0 +1,2050 @@
+{
+  "generator": "scripts/generate-copilot/index.js",
+  "version": "1.0.0",
+  "counts": {
+    "agents": 24,
+    "prompts": 32,
+    "hiddenPrompts": 8,
+    "skills": 122,
+    "hooks": 9,
+    "vendoredPackages": 7
+  },
+  "agents": [
+    {
+      "name": "ensemble-orchestrator",
+      "package": "core",
+      "tools": [
+        "read",
+        "agent",
+        "edit",
+        "execute",
+        "search",
+        "todo",
+        "ask_user",
+        "vscode/askQuestions"
+      ],
+      "partialTools": [
+        "TodoWrite",
+        "AskUserQuestion"
+      ],
+      "droppedTools": []
+    },
+    {
+      "name": "advisor",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "search",
+        "execute",
+        "agent"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "architect",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "search",
+        "execute"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "backend-developer",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "execute",
+        "search"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "beads-build-wave",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "execute",
+        "search",
+        "agent",
+        "skill"
+      ],
+      "partialTools": [
+        "Skill"
+      ],
+      "droppedTools": []
+    },
+    {
+      "name": "beads-scaffold-specialist",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "execute",
+        "search"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "documentation-specialist",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "execute"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "frontend-developer",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "search",
+        "execute",
+        "agent"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "tech-lead-orchestrator",
+      "package": "development",
+      "tools": [
+        "read",
+        "edit",
+        "todo",
+        "execute",
+        "agent",
+        "search",
+        "ask_user",
+        "vscode/askQuestions"
+      ],
+      "partialTools": [
+        "TodoWrite",
+        "AskUserQuestion"
+      ],
+      "droppedTools": []
+    },
+    {
+      "name": "dotnet-backend-expert",
+      "package": "dotnet",
+      "tools": [
+        "read",
+        "edit",
+        "execute",
+        "search",
+        "agent"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "playwright-tester",
+      "package": "e2e-testing",
+      "tools": [
+        "read",
+        "edit",
+        "execute"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "git-workflow",
+      "package": "git",
+      "tools": [
+        "read",
+        "execute",
+        "search"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "build-orchestrator",
+      "package": "infrastructure",
+      "tools": [
+        "read",
+        "edit",
+        "execute"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "deployment-orchestrator",
+      "package": "infrastructure",
+      "tools": [
+        "read",
+        "edit",
+        "execute"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "helm-chart-specialist",
+      "package": "infrastructure",
+      "tools": [
+        "read",
+        "agent"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "infrastructure-developer",
+      "package": "infrastructure",
+      "tools": [
+        "read",
+        "edit",
+        "search",
+        "execute",
+        "agent"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "infrastructure-orchestrator",
+      "package": "infrastructure",
+      "tools": [
+        "read",
+        "edit",
+        "execute"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "infrastructure-specialist",
+      "package": "infrastructure",
+      "tools": [
+        "read",
+        "edit",
+        "execute",
+        "search",
+        "agent",
+        "skill"
+      ],
+      "partialTools": [
+        "Skill"
+      ],
+      "droppedTools": []
+    },
+    {
+      "name": "postgresql-specialist",
+      "package": "infrastructure",
+      "tools": [
+        "read",
+        "edit",
+        "execute"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "product-management-orchestrator",
+      "package": "product",
+      "tools": [
+        "read",
+        "edit",
+        "execute",
+        "agent",
+        "todo",
+        "search",
+        "ask_user",
+        "vscode/askQuestions"
+      ],
+      "partialTools": [
+        "TodoWrite",
+        "AskUserQuestion"
+      ],
+      "droppedTools": []
+    },
+    {
+      "name": "code-reviewer",
+      "package": "quality",
+      "tools": [
+        "read",
+        "execute",
+        "search"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "deep-debugger",
+      "package": "quality",
+      "tools": [
+        "read",
+        "edit",
+        "todo",
+        "execute",
+        "agent",
+        "search",
+        "skill"
+      ],
+      "partialTools": [
+        "TodoWrite",
+        "Skill"
+      ],
+      "droppedTools": []
+    },
+    {
+      "name": "test-runner",
+      "package": "quality",
+      "tools": [
+        "read",
+        "execute",
+        "search"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    },
+    {
+      "name": "reqnroll-binding-specialist",
+      "package": "reqnroll",
+      "tools": [
+        "read",
+        "edit",
+        "execute",
+        "search"
+      ],
+      "partialTools": [],
+      "droppedTools": []
+    }
+  ],
+  "prompts": [
+    {
+      "command": "ensemble-assess",
+      "skill": "ensemble-assess",
+      "hidden": false,
+      "file": "prompts/ensemble-assess.prompt.md"
+    },
+    {
+      "command": "ensemble-discover-standards",
+      "skill": "ensemble-discover-standards",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-discover-standards.prompt.md"
+    },
+    {
+      "command": "ensemble-fold-prompt",
+      "skill": "ensemble-fold-prompt",
+      "hidden": false,
+      "file": "prompts/ensemble-fold-prompt.prompt.md"
+    },
+    {
+      "command": "ensemble-inject-standards",
+      "skill": "ensemble-inject-standards",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-inject-standards.prompt.md"
+    },
+    {
+      "command": "ensemble-reinstall-plugins",
+      "skill": "ensemble-reinstall-plugins",
+      "hidden": false,
+      "file": "prompts/ensemble-reinstall-plugins.prompt.md"
+    },
+    {
+      "command": "ensemble-sessionlog",
+      "skill": "ensemble-sessionlog",
+      "hidden": false,
+      "file": "prompts/ensemble-sessionlog.prompt.md"
+    },
+    {
+      "command": "ensemble-standards",
+      "skill": "ensemble-standards",
+      "hidden": false,
+      "file": "prompts/ensemble-standards.prompt.md"
+    },
+    {
+      "command": "ensemble-analyze-complexity",
+      "skill": "ensemble-analyze-complexity",
+      "hidden": false,
+      "file": "prompts/ensemble-analyze-complexity.prompt.md"
+    },
+    {
+      "command": "ensemble-analyze-requirements",
+      "skill": "ensemble-analyze-requirements",
+      "hidden": false,
+      "file": "prompts/ensemble-analyze-requirements.prompt.md"
+    },
+    {
+      "command": "ensemble-beads-build-wave",
+      "skill": "ensemble-beads-build-wave",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-beads-build-wave.prompt.md"
+    },
+    {
+      "command": "ensemble-beads-build",
+      "skill": "ensemble-beads-build",
+      "hidden": false,
+      "file": "prompts/ensemble-beads-build.prompt.md"
+    },
+    {
+      "command": "ensemble-configure-team",
+      "skill": "ensemble-configure-team",
+      "hidden": false,
+      "file": "prompts/ensemble-configure-team.prompt.md"
+    },
+    {
+      "command": "ensemble-create-trd",
+      "skill": "ensemble-create-trd",
+      "hidden": false,
+      "file": "prompts/ensemble-create-trd.prompt.md"
+    },
+    {
+      "command": "ensemble-feature",
+      "skill": "ensemble-feature",
+      "hidden": false,
+      "file": "prompts/ensemble-feature.prompt.md"
+    },
+    {
+      "command": "ensemble-fix-issue",
+      "skill": "ensemble-fix-issue",
+      "hidden": false,
+      "file": "prompts/ensemble-fix-issue.prompt.md"
+    },
+    {
+      "command": "ensemble-implement-bead",
+      "skill": "ensemble-implement-bead",
+      "hidden": false,
+      "file": "prompts/ensemble-implement-bead.prompt.md"
+    },
+    {
+      "command": "ensemble-implement-trd-tasks",
+      "skill": "ensemble-implement-trd-tasks",
+      "hidden": false,
+      "file": "prompts/ensemble-implement-trd-tasks.prompt.md"
+    },
+    {
+      "command": "ensemble-issue",
+      "skill": "ensemble-issue",
+      "hidden": false,
+      "file": "prompts/ensemble-issue.prompt.md"
+    },
+    {
+      "command": "ensemble-list-issue",
+      "skill": "ensemble-list-issue",
+      "hidden": false,
+      "file": "prompts/ensemble-list-issue.prompt.md"
+    },
+    {
+      "command": "ensemble-new-feature",
+      "skill": "ensemble-new-feature",
+      "hidden": false,
+      "file": "prompts/ensemble-new-feature.prompt.md"
+    },
+    {
+      "command": "ensemble-onboard",
+      "skill": "ensemble-onboard",
+      "hidden": false,
+      "file": "prompts/ensemble-onboard.prompt.md"
+    },
+    {
+      "command": "ensemble-refine-trd",
+      "skill": "ensemble-refine-trd",
+      "hidden": false,
+      "file": "prompts/ensemble-refine-trd.prompt.md"
+    },
+    {
+      "command": "ensemble-requirement-status",
+      "skill": "ensemble-requirement-status",
+      "hidden": false,
+      "file": "prompts/ensemble-requirement-status.prompt.md"
+    },
+    {
+      "command": "ensemble-retro",
+      "skill": "ensemble-retro",
+      "hidden": false,
+      "file": "prompts/ensemble-retro.prompt.md"
+    },
+    {
+      "command": "ensemble-trd-dependency-graph",
+      "skill": "ensemble-trd-dependency-graph",
+      "hidden": false,
+      "file": "prompts/ensemble-trd-dependency-graph.prompt.md"
+    },
+    {
+      "command": "ensemble-trd",
+      "skill": "ensemble-trd",
+      "hidden": false,
+      "file": "prompts/ensemble-trd.prompt.md"
+    },
+    {
+      "command": "ensemble-validate-requirements",
+      "skill": "ensemble-validate-requirements",
+      "hidden": false,
+      "file": "prompts/ensemble-validate-requirements.prompt.md"
+    },
+    {
+      "command": "ensemble-verify-requirements",
+      "skill": "ensemble-verify-requirements",
+      "hidden": false,
+      "file": "prompts/ensemble-verify-requirements.prompt.md"
+    },
+    {
+      "command": "ensemble-author-playwright-tests",
+      "skill": "ensemble-author-playwright-tests",
+      "hidden": false,
+      "file": "prompts/ensemble-author-playwright-tests.prompt.md"
+    },
+    {
+      "command": "ensemble-pr-merge",
+      "skill": "ensemble-pr-merge",
+      "hidden": false,
+      "file": "prompts/ensemble-pr-merge.prompt.md"
+    },
+    {
+      "command": "ensemble-release",
+      "skill": "ensemble-release",
+      "hidden": false,
+      "file": "prompts/ensemble-release.prompt.md"
+    },
+    {
+      "command": "ensemble-check-binding-drift",
+      "skill": "ensemble-check-binding-drift",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-check-binding-drift.prompt.md"
+    },
+    {
+      "command": "ensemble-check-feature-drift",
+      "skill": "ensemble-check-feature-drift",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-check-feature-drift.prompt.md"
+    },
+    {
+      "command": "ensemble-create-prd",
+      "skill": "ensemble-create-prd",
+      "hidden": false,
+      "file": "prompts/ensemble-create-prd.prompt.md"
+    },
+    {
+      "command": "ensemble-generate-feature-tests",
+      "skill": "ensemble-generate-feature-tests",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-generate-feature-tests.prompt.md"
+    },
+    {
+      "command": "ensemble-generate-reqnroll-bindings",
+      "skill": "ensemble-generate-reqnroll-bindings",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-generate-reqnroll-bindings.prompt.md"
+    },
+    {
+      "command": "ensemble-prd",
+      "skill": "ensemble-prd",
+      "hidden": false,
+      "file": "prompts/ensemble-prd.prompt.md"
+    },
+    {
+      "command": "ensemble-refine-prd",
+      "skill": "ensemble-refine-prd",
+      "hidden": false,
+      "file": "prompts/ensemble-refine-prd.prompt.md"
+    },
+    {
+      "command": "ensemble-reqnroll-tdd",
+      "skill": "ensemble-reqnroll-tdd",
+      "hidden": true,
+      "file": "prompts/_hidden/ensemble-reqnroll-tdd.prompt.md"
+    },
+    {
+      "command": "ensemble-reqnroll",
+      "skill": "ensemble-reqnroll",
+      "hidden": false,
+      "file": "prompts/ensemble-reqnroll.prompt.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "a11y-perf-checks",
+      "package": "e2e-testing",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "act-local-ci",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-ci-local-act",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-container-deploy-docker-kubectl",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-e2e-quality-playwright",
+      "package": "e2e-testing",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-host-azure-devops",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-host-github",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-iac-terraform",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-lint-reviewdog",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-package-runner-npm",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-platform-cloud-aws",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-review-coderabbit",
+      "package": "quality",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-test-runner-default",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-tracker-azure-boards",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-tracker-beads",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-tracker-jira",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-tracker-kata",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-workflow-git-town",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-workflow-plain-git",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "adapter-worktree-plain-git",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "ai-readiness-diagnostic-report",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "anthropic",
+      "package": "ai",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "architecture-overview-report",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-ai-readiness",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-architect",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-cicd",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-code-quality",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-config",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-purpose",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-repo",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-security",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-team",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-team-dimension",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assess-testing",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assessment-report-suite",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "assessment-scoring-conflation-audit",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "aws",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "blazor",
+      "package": "blazor",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "changelog-generator",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "completion-verification",
+      "package": "development",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "detect-stack",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "dotnet",
+      "package": "dotnet",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "ensemble-analyze-complexity",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-analyze-requirements",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-assess",
+      "package": "assessment",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-author-playwright-tests",
+      "package": "e2e-testing",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-beads-build",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-beads-build-wave",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "ensemble-check-binding-drift",
+      "package": "product",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-check-feature-drift",
+      "package": "product",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-configure-team",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-create-prd",
+      "package": "product",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-create-trd",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-discover-standards",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-feature",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-fix-issue",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-fold-prompt",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-generate-feature-tests",
+      "package": "product",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-generate-reqnroll-bindings",
+      "package": "product",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-implement-bead",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-implement-trd-tasks",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-inject-standards",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-issue",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-list-issue",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-new-feature",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-onboard",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-pr-merge",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-prd",
+      "package": "product",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-refine-prd",
+      "package": "product",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-refine-trd",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-reinstall-plugins",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-release",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-reqnroll",
+      "package": "product",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-reqnroll-tdd",
+      "package": "product",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-requirement-status",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-retro",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-sessionlog",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-standards",
+      "package": "core",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-trd",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation",
+        "arguments"
+      ]
+    },
+    {
+      "name": "ensemble-trd-dependency-graph",
+      "package": "development",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-validate-requirements",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "ensemble-verify-requirements",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": [
+        "model-invocation"
+      ]
+    },
+    {
+      "name": "exunit",
+      "package": "exunit",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "flake-reproduction",
+      "package": "quality",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "flyio",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "git-town",
+      "package": "git",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "helm",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "implement-trd-tasks-reference",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "incident-triage",
+      "package": "quality",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "jest",
+      "package": "jest",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "jira",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "kubernetes",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "langgraph",
+      "package": "ai",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "linear",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "local-ci-gate",
+      "package": "development",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "nestjs",
+      "package": "nestjs",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "openai",
+      "package": "ai",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "perplexity",
+      "package": "ai",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "phoenix",
+      "package": "phoenix",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pr-merge-trace",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pr-review-cycle",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pr-review-eval",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pr-review-explainer",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pr-review-remediation",
+      "package": "quality",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pr-review-request",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pr-review-sweep",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "pytest",
+      "package": "pytest",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "rails",
+      "package": "rails",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "railway",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "react",
+      "package": "react",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "reqnroll",
+      "package": "reqnroll",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "rspec",
+      "package": "rspec",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "safe-migration",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "smoke-test-runner",
+      "package": "e2e-testing",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "staleness-gate",
+      "package": "development",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "supabase",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "threat-model",
+      "package": "quality",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "tool-path-resolution",
+      "package": "development",
+      "rewrittenPluginRoot": true,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "vercel",
+      "package": "infrastructure",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "weaviate",
+      "package": "ai",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "writing-playwright-tests",
+      "package": "e2e-testing",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    },
+    {
+      "name": "xunit",
+      "package": "xunit",
+      "rewrittenPluginRoot": false,
+      "copilotAdaptations": []
+    }
+  ],
+  "hooks": {
+    "translated": [
+      {
+        "package": "guards",
+        "event": "PreToolUse",
+        "copilotEvent": "preToolUse",
+        "matcher": "Bash",
+        "command": "node \".github/ensemble/lib/guards/hooks/pre-bash.js\"",
+        "source": "packages/guards/hooks/hooks.json"
+      },
+      {
+        "package": "guards",
+        "event": "Stop",
+        "copilotEvent": "agentStop",
+        "matcher": "",
+        "command": "node \".github/ensemble/lib/guards/hooks/stop-gate.js\"",
+        "source": "packages/guards/hooks/hooks.json"
+      },
+      {
+        "package": "guards",
+        "event": "SubagentStop",
+        "copilotEvent": "subagentStop",
+        "matcher": "",
+        "command": "node \".github/ensemble/lib/guards/hooks/stop-gate.js\"",
+        "source": "packages/guards/hooks/hooks.json"
+      },
+      {
+        "package": "lifecycle-claude",
+        "event": "SessionEnd",
+        "copilotEvent": "sessionEnd",
+        "matcher": "",
+        "command": "node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"",
+        "source": "packages/lifecycle-claude/hooks/hooks.json"
+      },
+      {
+        "package": "lifecycle-claude",
+        "event": "Stop",
+        "copilotEvent": "agentStop",
+        "matcher": "",
+        "command": "node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"",
+        "source": "packages/lifecycle-claude/hooks/hooks.json"
+      },
+      {
+        "package": "lifecycle-claude",
+        "event": "UserPromptSubmit",
+        "copilotEvent": "userPromptSubmitted",
+        "matcher": "",
+        "command": "node \".github/ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs\"",
+        "source": "packages/lifecycle-claude/hooks/hooks.json"
+      },
+      {
+        "package": "permitter",
+        "event": "PermissionRequest",
+        "copilotEvent": "permissionRequest",
+        "matcher": "Bash|mcp__.*",
+        "command": ".github/ensemble/lib/permitter/hooks/permitter.js",
+        "source": "packages/permitter/hooks/hooks.json"
+      },
+      {
+        "package": "telemetry",
+        "event": "PostToolUse",
+        "copilotEvent": "postToolUse",
+        "matcher": "Skill|Task|Agent",
+        "command": "node \".github/ensemble/lib/telemetry/hooks/record.js\"",
+        "source": "packages/telemetry/hooks/hooks.json"
+      },
+      {
+        "package": "telemetry",
+        "event": "UserPromptSubmit",
+        "copilotEvent": "userPromptSubmitted",
+        "matcher": "",
+        "command": "node \".github/ensemble/lib/telemetry/hooks/record.js\"",
+        "source": "packages/telemetry/hooks/hooks.json"
+      }
+    ],
+    "partial": [
+      {
+        "package": "lifecycle-claude",
+        "event": "UserPromptSubmit",
+        "copilotEvent": "userPromptSubmitted",
+        "note": "Copilot runs the hook but ignores its answer: a Claude Code hook that blocks the prompt (exit 2) only produces a warning here."
+      },
+      {
+        "package": "permitter",
+        "event": "PermissionRequest",
+        "copilotEvent": "permissionRequest",
+        "note": "Copilot CLI only: the cloud agent pre-approves every tool and VS Code does not fire the event. A Claude `mcp__*` matcher never matches a Copilot MCP tool name."
+      },
+      {
+        "package": "telemetry",
+        "event": "UserPromptSubmit",
+        "copilotEvent": "userPromptSubmitted",
+        "note": "Copilot runs the hook but ignores its answer: a Claude Code hook that blocks the prompt (exit 2) only produces a warning here."
+      }
+    ],
+    "unsupported": [
+      {
+        "package": "lifecycle-claude",
+        "event": "StopFailure",
+        "source": "packages/lifecycle-claude/hooks/hooks.json",
+        "reason": "Copilot has no event for a turn that ended in an API error; `errorOccurred` fires for any error, including tool errors mid-turn, so the Ensemble lifecycle \"failed\" signal would fire at the wrong moments."
+      }
+    ]
+  },
+  "vendored": [
+    {
+      "package": "development",
+      "files": 150
+    },
+    {
+      "package": "e2e-testing",
+      "files": 25
+    },
+    {
+      "package": "guards",
+      "files": 4
+    },
+    {
+      "package": "lifecycle-claude",
+      "files": 2
+    },
+    {
+      "package": "permitter",
+      "files": 4
+    },
+    {
+      "package": "product",
+      "files": 8
+    },
+    {
+      "package": "telemetry",
+      "files": 1
+    }
+  ],
+  "pluginOnly": [
+    "plugin"
+  ],
+  "files": [
+    "agents/advisor.agent.md",
+    "agents/architect.agent.md",
+    "agents/backend-developer.agent.md",
+    "agents/beads-build-wave.agent.md",
+    "agents/beads-scaffold-specialist.agent.md",
+    "agents/build-orchestrator.agent.md",
+    "agents/code-reviewer.agent.md",
+    "agents/deep-debugger.agent.md",
+    "agents/deployment-orchestrator.agent.md",
+    "agents/documentation-specialist.agent.md",
+    "agents/dotnet-backend-expert.agent.md",
+    "agents/ensemble-orchestrator.agent.md",
+    "agents/frontend-developer.agent.md",
+    "agents/git-workflow.agent.md",
+    "agents/helm-chart-specialist.agent.md",
+    "agents/infrastructure-developer.agent.md",
+    "agents/infrastructure-orchestrator.agent.md",
+    "agents/infrastructure-specialist.agent.md",
+    "agents/playwright-tester.agent.md",
+    "agents/postgresql-specialist.agent.md",
+    "agents/product-management-orchestrator.agent.md",
+    "agents/reqnroll-binding-specialist.agent.md",
+    "agents/tech-lead-orchestrator.agent.md",
+    "agents/test-runner.agent.md",
+    "copilot-instructions.md",
+    "ensemble/hook-adapter.js",
+    "ensemble/lib/development/lib/bdd-mode.js",
+    "ensemble/lib/development/lib/bead-refs.js",
+    "ensemble/lib/development/lib/beads-findings.js",
+    "ensemble/lib/development/lib/beads-label.js",
+    "ensemble/lib/development/lib/beads-refine-cli.js",
+    "ensemble/lib/development/lib/beads-repair-plan.js",
+    "ensemble/lib/development/lib/beads-repair-verify.js",
+    "ensemble/lib/development/lib/beads-scope.js",
+    "ensemble/lib/development/lib/beads-stage.js",
+    "ensemble/lib/development/lib/complexity-analyzer.js",
+    "ensemble/lib/development/lib/cross-trd-deps.js",
+    "ensemble/lib/development/lib/doc-maintenance.js",
+    "ensemble/lib/development/lib/estimate-actual.js",
+    "ensemble/lib/development/lib/index.js",
+    "ensemble/lib/development/lib/issue-run-index-cli.js",
+    "ensemble/lib/development/lib/local-ci-baseline.js",
+    "ensemble/lib/development/lib/local-ci-cli.js",
+    "ensemble/lib/development/lib/local-ci-config.js",
+    "ensemble/lib/development/lib/local-ci-hosted.js",
+    "ensemble/lib/development/lib/local-ci-lock.js",
+    "ensemble/lib/development/lib/local-ci-record.js",
+    "ensemble/lib/development/lib/local-ci-review.js",
+    "ensemble/lib/development/lib/local-ci-rollout.js",
+    "ensemble/lib/development/lib/local-ci-runner.js",
+    "ensemble/lib/development/lib/local-ci-status.js",
+    "ensemble/lib/development/lib/local-ci-sweep-record.js",
+    "ensemble/lib/development/lib/local-ci-sweep.js",
+    "ensemble/lib/development/lib/local-ci-timing.js",
+    "ensemble/lib/development/lib/parse-sub-state.js",
+    "ensemble/lib/development/lib/phase-tracker.js",
+    "ensemble/lib/development/lib/pr-review-approvals.js",
+    "ensemble/lib/development/lib/pr-review-beads-cli.js",
+    "ensemble/lib/development/lib/pr-review-beads.js",
+    "ensemble/lib/development/lib/pr-review-brief-files.js",
+    "ensemble/lib/development/lib/pr-review-briefs.js",
+    "ensemble/lib/development/lib/pr-review-carry-hash-cli.js",
+    "ensemble/lib/development/lib/pr-review-carry-hash.js",
+    "ensemble/lib/development/lib/pr-review-carry.js",
+    "ensemble/lib/development/lib/pr-review-ci-tests.js",
+    "ensemble/lib/development/lib/pr-review-clear-cli.js",
+    "ensemble/lib/development/lib/pr-review-cli.js",
+    "ensemble/lib/development/lib/pr-review-coverage.js",
+    "ensemble/lib/development/lib/pr-review-delta.js",
+    "ensemble/lib/development/lib/pr-review-depth.js",
+    "ensemble/lib/development/lib/pr-review-description.js",
+    "ensemble/lib/development/lib/pr-review-disposition.js",
+    "ensemble/lib/development/lib/pr-review-eval.js",
+    "ensemble/lib/development/lib/pr-review-explainer-offer.js",
+    "ensemble/lib/development/lib/pr-review-full.js",
+    "ensemble/lib/development/lib/pr-review-gate.js",
+    "ensemble/lib/development/lib/pr-review-import-graph.js",
+    "ensemble/lib/development/lib/pr-review-ledger.js",
+    "ensemble/lib/development/lib/pr-review-load.js",
+    "ensemble/lib/development/lib/pr-review-metrics.js",
+    "ensemble/lib/development/lib/pr-review-mode.js",
+    "ensemble/lib/development/lib/pr-review-paths.js",
+    "ensemble/lib/development/lib/pr-review-policy.js",
+    "ensemble/lib/development/lib/pr-review-precheck.js",
+    "ensemble/lib/development/lib/pr-review-prepare-cli.js",
+    "ensemble/lib/development/lib/pr-review-prepare.js",
+    "ensemble/lib/development/lib/pr-review-reachability.js",
+    "ensemble/lib/development/lib/pr-review-remote.js",
+    "ensemble/lib/development/lib/pr-review-repo.js",
+    "ensemble/lib/development/lib/pr-review-results.js",
+    "ensemble/lib/development/lib/pr-review-rules.js",
+    "ensemble/lib/development/lib/pr-review-run-delta.js",
+    "ensemble/lib/development/lib/pr-review-run-support.js",
+    "ensemble/lib/development/lib/pr-review-run.js",
+    "ensemble/lib/development/lib/pr-review-scope.js",
+    "ensemble/lib/development/lib/pr-review-sizing.js",
+    "ensemble/lib/development/lib/pr-review-state.js",
+    "ensemble/lib/development/lib/pr-review-status.js",
+    "ensemble/lib/development/lib/pr-review-tier.js",
+    "ensemble/lib/development/lib/pr-review-timing.js",
+    "ensemble/lib/development/lib/pr-review-verify-assign.js",
+    "ensemble/lib/development/lib/pr-review-votes.js",
+    "ensemble/lib/development/lib/pr-review-walltime.js",
+    "ensemble/lib/development/lib/pr-strategy.js",
+    "ensemble/lib/development/lib/prd-cli.js",
+    "ensemble/lib/development/lib/prd-parser.js",
+    "ensemble/lib/development/lib/quickstart-generator.js",
+    "ensemble/lib/development/lib/review-eval-guard.js",
+    "ensemble/lib/development/lib/review-precheck-cli.js",
+    "ensemble/lib/development/lib/review-prepare-runtime.js",
+    "ensemble/lib/development/lib/review-recall-guard.js",
+    "ensemble/lib/development/lib/review-record-runtime.js",
+    "ensemble/lib/development/lib/review-run-cli.js",
+    "ensemble/lib/development/lib/run-index-cli-core.js",
+    "ensemble/lib/development/lib/run-index-cli.js",
+    "ensemble/lib/development/lib/run-index/fix-issue/issue-run-index.js",
+    "ensemble/lib/development/lib/run-index/fix-issue/types.js",
+    "ensemble/lib/development/lib/run-index/new-feature/run-index.js",
+    "ensemble/lib/development/lib/run-index/new-feature/types.js",
+    "ensemble/lib/development/lib/run-index/run-index-core.js",
+    "ensemble/lib/development/lib/run-trace.js",
+    "ensemble/lib/development/lib/scaffold-planner.js",
+    "ensemble/lib/development/lib/team-defaults.js",
+    "ensemble/lib/development/lib/toolchain-cli.js",
+    "ensemble/lib/development/lib/toolchain/adapters.js",
+    "ensemble/lib/development/lib/toolchain/builtin/work-graph-links-fallback.js",
+    "ensemble/lib/development/lib/toolchain/config-path.js",
+    "ensemble/lib/development/lib/toolchain/config.js",
+    "ensemble/lib/development/lib/toolchain/confirm.js",
+    "ensemble/lib/development/lib/toolchain/contracts.js",
+    "ensemble/lib/development/lib/toolchain/detect.js",
+    "ensemble/lib/development/lib/toolchain/ledger.js",
+    "ensemble/lib/development/lib/toolchain/mapping.js",
+    "ensemble/lib/development/lib/toolchain/preflight.js",
+    "ensemble/lib/development/lib/toolchain/resolve-guard.js",
+    "ensemble/lib/development/lib/toolchain/resolve.js",
+    "ensemble/lib/development/lib/toolchain/run-id.js",
+    "ensemble/lib/development/lib/toolchain/runner.js",
+    "ensemble/lib/development/lib/toolchain/state-dir.js",
+    "ensemble/lib/development/lib/toolchain/validate.js",
+    "ensemble/lib/development/lib/toolchain/work-graph-resolve.js",
+    "ensemble/lib/development/lib/toolchain/work-graph-scan.js",
+    "ensemble/lib/development/lib/tracker-findings.js",
+    "ensemble/lib/development/lib/trd-checks.js",
+    "ensemble/lib/development/lib/trd-cli.js",
+    "ensemble/lib/development/lib/trd-graph-cli.js",
+    "ensemble/lib/development/lib/trd-graph.js",
+    "ensemble/lib/development/lib/trd-parser.js",
+    "ensemble/lib/development/lib/verify-requirements-evidence.js",
+    "ensemble/lib/development/lib/workstream-planner.js",
+    "ensemble/lib/development/lib/workstream-status.js",
+    "ensemble/lib/development/lib/workstream-trd.js",
+    "ensemble/lib/development/package.json",
+    "ensemble/lib/development/toolchain/builtin/work-graph-links-fallback/adapter.yaml",
+    "ensemble/lib/development/toolchain/categories/ci-local.yaml",
+    "ensemble/lib/development/toolchain/categories/container-deploy.yaml",
+    "ensemble/lib/development/toolchain/categories/e2e-quality.yaml",
+    "ensemble/lib/development/toolchain/categories/host.yaml",
+    "ensemble/lib/development/toolchain/categories/iac.yaml",
+    "ensemble/lib/development/toolchain/categories/lint.yaml",
+    "ensemble/lib/development/toolchain/categories/package-runner.yaml",
+    "ensemble/lib/development/toolchain/categories/platform-cloud.yaml",
+    "ensemble/lib/development/toolchain/categories/review.yaml",
+    "ensemble/lib/development/toolchain/categories/test-runner.yaml",
+    "ensemble/lib/development/toolchain/categories/tracker.yaml",
+    "ensemble/lib/development/toolchain/categories/work-graph.yaml",
+    "ensemble/lib/development/toolchain/categories/workflow.yaml",
+    "ensemble/lib/development/toolchain/categories/worktree.yaml",
+    "ensemble/lib/development/toolchain/schemas/adapter-manifest-schema.json",
+    "ensemble/lib/development/toolchain/schemas/category-contract-schema.json",
+    "ensemble/lib/development/toolchain/schemas/normalized/change-request.json",
+    "ensemble/lib/development/toolchain/schemas/normalized/comment-list.json",
+    "ensemble/lib/development/toolchain/schemas/normalized/work-item-list.json",
+    "ensemble/lib/development/toolchain/schemas/normalized/work-item.json",
+    "ensemble/lib/development/toolchain/schemas/toolchain-config-schema.json",
+    "ensemble/lib/development/toolchain/tool-inventory.yaml",
+    "ensemble/lib/development/toolchain/toolchain.default.yaml",
+    "ensemble/lib/e2e-testing/lib/ac-decision-loop.js",
+    "ensemble/lib/e2e-testing/lib/ac-gap-detector.js",
+    "ensemble/lib/e2e-testing/lib/ac-gap-task-filer.js",
+    "ensemble/lib/e2e-testing/lib/ado-sync-resilience.js",
+    "ensemble/lib/e2e-testing/lib/ado-test-case-sync.js",
+    "ensemble/lib/e2e-testing/lib/ado-test-plan.js",
+    "ensemble/lib/e2e-testing/lib/ado-test-suite.js",
+    "ensemble/lib/e2e-testing/lib/delegation-contract.js",
+    "ensemble/lib/e2e-testing/lib/e2e-framework.js",
+    "ensemble/lib/e2e-testing/lib/evidence-capture.js",
+    "ensemble/lib/e2e-testing/lib/grounded-marker-checker.js",
+    "ensemble/lib/e2e-testing/lib/implementation-grounding.js",
+    "ensemble/lib/e2e-testing/lib/index.js",
+    "ensemble/lib/e2e-testing/lib/manual-ac-tracker.js",
+    "ensemble/lib/e2e-testing/lib/pr-state.js",
+    "ensemble/lib/e2e-testing/lib/prd-ac-parser.js",
+    "ensemble/lib/e2e-testing/lib/qa-env-guard.js",
+    "ensemble/lib/e2e-testing/lib/req-batcher.js",
+    "ensemble/lib/e2e-testing/lib/resume-scan.js",
+    "ensemble/lib/e2e-testing/lib/session-logger.js",
+    "ensemble/lib/e2e-testing/lib/session-summary.js",
+    "ensemble/lib/e2e-testing/lib/spec-writer.js",
+    "ensemble/lib/e2e-testing/lib/test-runner-mode.js",
+    "ensemble/lib/e2e-testing/lib/traceability-tagger.js",
+    "ensemble/lib/e2e-testing/lib/trd-task-parser.js",
+    "ensemble/lib/e2e-testing/package.json",
+    "ensemble/lib/guards/hooks/pre-bash.js",
+    "ensemble/lib/guards/hooks/stop-gate.js",
+    "ensemble/lib/guards/lib/guards.js",
+    "ensemble/lib/guards/lib/shell.js",
+    "ensemble/lib/guards/package.json",
+    "ensemble/lib/lifecycle-claude/bundle/BUN_VERSION",
+    "ensemble/lib/lifecycle-claude/bundle/lifecycle.cjs",
+    "ensemble/lib/lifecycle-claude/package.json",
+    "ensemble/lib/permitter/hooks/permitter.js",
+    "ensemble/lib/permitter/lib/allowlist-loader.js",
+    "ensemble/lib/permitter/lib/command-parser.js",
+    "ensemble/lib/permitter/lib/matcher.js",
+    "ensemble/lib/permitter/package.json",
+    "ensemble/lib/product/lib/drift.js",
+    "ensemble/lib/product/lib/feature-gen.js",
+    "ensemble/lib/product/lib/index.js",
+    "ensemble/lib/product/lib/prd-cli.js",
+    "ensemble/lib/product/lib/prd-parser.js",
+    "ensemble/lib/product/lib/reqnroll-cli.js",
+    "ensemble/lib/product/lib/reqnroll-gen.js",
+    "ensemble/lib/product/lib/reqnroll-run.js",
+    "ensemble/lib/product/package.json",
+    "ensemble/lib/telemetry/hooks/record.js",
+    "ensemble/lib/telemetry/package.json",
+    "ensemble/manifest.json",
+    "hooks/ensemble.json",
+    "plugin/plugin.json",
+    "prompts/_hidden/ensemble-beads-build-wave.prompt.md",
+    "prompts/_hidden/ensemble-check-binding-drift.prompt.md",
+    "prompts/_hidden/ensemble-check-feature-drift.prompt.md",
+    "prompts/_hidden/ensemble-discover-standards.prompt.md",
+    "prompts/_hidden/ensemble-generate-feature-tests.prompt.md",
+    "prompts/_hidden/ensemble-generate-reqnroll-bindings.prompt.md",
+    "prompts/_hidden/ensemble-inject-standards.prompt.md",
+    "prompts/_hidden/ensemble-reqnroll-tdd.prompt.md",
+    "prompts/ensemble-analyze-complexity.prompt.md",
+    "prompts/ensemble-analyze-requirements.prompt.md",
+    "prompts/ensemble-assess.prompt.md",
+    "prompts/ensemble-author-playwright-tests.prompt.md",
+    "prompts/ensemble-beads-build.prompt.md",
+    "prompts/ensemble-configure-team.prompt.md",
+    "prompts/ensemble-create-prd.prompt.md",
+    "prompts/ensemble-create-trd.prompt.md",
+    "prompts/ensemble-feature.prompt.md",
+    "prompts/ensemble-fix-issue.prompt.md",
+    "prompts/ensemble-fold-prompt.prompt.md",
+    "prompts/ensemble-implement-bead.prompt.md",
+    "prompts/ensemble-implement-trd-tasks.prompt.md",
+    "prompts/ensemble-issue.prompt.md",
+    "prompts/ensemble-list-issue.prompt.md",
+    "prompts/ensemble-new-feature.prompt.md",
+    "prompts/ensemble-onboard.prompt.md",
+    "prompts/ensemble-pr-merge.prompt.md",
+    "prompts/ensemble-prd.prompt.md",
+    "prompts/ensemble-refine-prd.prompt.md",
+    "prompts/ensemble-refine-trd.prompt.md",
+    "prompts/ensemble-reinstall-plugins.prompt.md",
+    "prompts/ensemble-release.prompt.md",
+    "prompts/ensemble-reqnroll.prompt.md",
+    "prompts/ensemble-requirement-status.prompt.md",
+    "prompts/ensemble-retro.prompt.md",
+    "prompts/ensemble-sessionlog.prompt.md",
+    "prompts/ensemble-standards.prompt.md",
+    "prompts/ensemble-trd-dependency-graph.prompt.md",
+    "prompts/ensemble-trd.prompt.md",
+    "prompts/ensemble-validate-requirements.prompt.md",
+    "prompts/ensemble-verify-requirements.prompt.md",
+    "skills/a11y-perf-checks/SKILL.md",
+    "skills/act-local-ci/REFERENCE.md",
+    "skills/act-local-ci/SKILL.md",
+    "skills/act-local-ci/scripts/run-act.js",
+    "skills/adapter-ci-local-act/SKILL.md",
+    "skills/adapter-ci-local-act/adapter.yaml",
+    "skills/adapter-container-deploy-docker-kubectl/SKILL.md",
+    "skills/adapter-container-deploy-docker-kubectl/adapter.yaml",
+    "skills/adapter-e2e-quality-playwright/SKILL.md",
+    "skills/adapter-e2e-quality-playwright/adapter.yaml",
+    "skills/adapter-host-azure-devops/SKILL.md",
+    "skills/adapter-host-azure-devops/adapter.yaml",
+    "skills/adapter-host-github/SKILL.md",
+    "skills/adapter-host-github/adapter.yaml",
+    "skills/adapter-iac-terraform/SKILL.md",
+    "skills/adapter-iac-terraform/adapter.yaml",
+    "skills/adapter-lint-reviewdog/SKILL.md",
+    "skills/adapter-lint-reviewdog/adapter.yaml",
+    "skills/adapter-package-runner-npm/SKILL.md",
+    "skills/adapter-package-runner-npm/adapter.yaml",
+    "skills/adapter-platform-cloud-aws/SKILL.md",
+    "skills/adapter-platform-cloud-aws/adapter.yaml",
+    "skills/adapter-review-coderabbit/SKILL.md",
+    "skills/adapter-review-coderabbit/adapter.yaml",
+    "skills/adapter-test-runner-default/SKILL.md",
+    "skills/adapter-test-runner-default/adapter.yaml",
+    "skills/adapter-tracker-azure-boards/SKILL.md",
+    "skills/adapter-tracker-azure-boards/adapter.yaml",
+    "skills/adapter-tracker-beads/SKILL.md",
+    "skills/adapter-tracker-beads/adapter.yaml",
+    "skills/adapter-tracker-jira/SKILL.md",
+    "skills/adapter-tracker-jira/adapter.yaml",
+    "skills/adapter-tracker-kata/SKILL.md",
+    "skills/adapter-tracker-kata/adapter.yaml",
+    "skills/adapter-workflow-git-town/SKILL.md",
+    "skills/adapter-workflow-git-town/adapter.yaml",
+    "skills/adapter-workflow-plain-git/SKILL.md",
+    "skills/adapter-workflow-plain-git/adapter.yaml",
+    "skills/adapter-worktree-plain-git/SKILL.md",
+    "skills/adapter-worktree-plain-git/adapter.yaml",
+    "skills/ai-readiness-diagnostic-report/SKILL.md",
+    "skills/ai-readiness-diagnostic-report/references/fill-schema.md",
+    "skills/ai-readiness-diagnostic-report/scripts/fill_ai_readiness_workbook.py",
+    "skills/anthropic/SKILL.md",
+    "skills/architecture-overview-report/SKILL.md",
+    "skills/assess-ai-readiness/SKILL.md",
+    "skills/assess-architect/SKILL.md",
+    "skills/assess-cicd/SKILL.md",
+    "skills/assess-code-quality/SKILL.md",
+    "skills/assess-config/SKILL.md",
+    "skills/assess-purpose/SKILL.md",
+    "skills/assess-repo/SKILL.md",
+    "skills/assess-security/SKILL.md",
+    "skills/assess-team-dimension/SKILL.md",
+    "skills/assess-team/SKILL.md",
+    "skills/assess-testing/SKILL.md",
+    "skills/assessment-report-suite/SKILL.md",
+    "skills/assessment-scoring-conflation-audit/SKILL.md",
+    "skills/aws/SKILL.md",
+    "skills/blazor/SKILL.md",
+    "skills/changelog-generator/REFERENCE.md",
+    "skills/changelog-generator/SKILL.md",
+    "skills/changelog-generator/scripts/generate-changelog.js",
+    "skills/completion-verification/SKILL.md",
+    "skills/detect-stack/REFERENCE.md",
+    "skills/detect-stack/SKILL.md",
+    "skills/dotnet/SKILL.md",
+    "skills/ensemble-analyze-complexity/SKILL.md",
+    "skills/ensemble-analyze-requirements/SKILL.md",
+    "skills/ensemble-assess/SKILL.md",
+    "skills/ensemble-author-playwright-tests/SKILL.md",
+    "skills/ensemble-author-playwright-tests/references/phase-1-scaffold.md",
+    "skills/ensemble-author-playwright-tests/references/phase-2-execution-setup.md",
+    "skills/ensemble-author-playwright-tests/references/phase-3-req-batching-and-delegation.md",
+    "skills/ensemble-author-playwright-tests/references/phase-4-decision-and-local-landing.md",
+    "skills/ensemble-author-playwright-tests/references/phase-5-azure-devops-test-plan-sync.md",
+    "skills/ensemble-author-playwright-tests/references/phase-6-ac-gap-task-filing.md",
+    "skills/ensemble-author-playwright-tests/references/phase-7-checkpoints-and-session-summary.md",
+    "skills/ensemble-beads-build-wave/SKILL.md",
+    "skills/ensemble-beads-build-wave/references/phase-1-preflight.md",
+    "skills/ensemble-beads-build-wave/references/phase-2-execute.md",
+    "skills/ensemble-beads-build/SKILL.md",
+    "skills/ensemble-beads-build/references/phase-1-preflight.md",
+    "skills/ensemble-beads-build/references/phase-2-execute.md",
+    "skills/ensemble-beads-build/references/phase-3-quality-gate.md",
+    "skills/ensemble-beads-build/references/phase-4-completion.md",
+    "skills/ensemble-beads-build/references/phase-5-plan-mode.md",
+    "skills/ensemble-check-binding-drift/SKILL.md",
+    "skills/ensemble-check-feature-drift/SKILL.md",
+    "skills/ensemble-configure-team/SKILL.md",
+    "skills/ensemble-configure-team/references/phase-1-trd-ingestion.md",
+    "skills/ensemble-configure-team/references/phase-2-complexity-analysis.md",
+    "skills/ensemble-configure-team/references/phase-3-agent-and-skill-discovery.md",
+    "skills/ensemble-configure-team/references/phase-4-marketplace-gap-analysis.md",
+    "skills/ensemble-configure-team/references/phase-5-team-configuration-injection.md",
+    "skills/ensemble-configure-team/references/team-configuration.yaml",
+    "skills/ensemble-create-prd/SKILL.md",
+    "skills/ensemble-create-prd/references/phase-1-structured-elicitation.md",
+    "skills/ensemble-create-prd/references/phase-2-meeting-summary-intake.md",
+    "skills/ensemble-create-prd/references/phase-3-research-and-context.md",
+    "skills/ensemble-create-prd/references/phase-4-requirements-definition.md",
+    "skills/ensemble-create-prd/references/phase-5-adversarial-review-and-readiness-gate.md",
+    "skills/ensemble-create-prd/references/phase-6-constitution-gate.md",
+    "skills/ensemble-create-prd/references/phase-7-output-management.md",
+    "skills/ensemble-create-trd/SKILL.md",
+    "skills/ensemble-create-trd/references/phase-1-prd-ingestion-and-validation.md",
+    "skills/ensemble-create-trd/references/phase-2-architecture-design.md",
+    "skills/ensemble-create-trd/references/phase-3-task-breakdown-and-planning.md",
+    "skills/ensemble-create-trd/references/phase-4-adversarial-review-and-design-gate.md",
+    "skills/ensemble-create-trd/references/phase-5-constitution-gate.md",
+    "skills/ensemble-create-trd/references/phase-6-output-management.md",
+    "skills/ensemble-discover-standards/SKILL.md",
+    "skills/ensemble-feature/SKILL.md",
+    "skills/ensemble-fix-issue/SKILL.md",
+    "skills/ensemble-fix-issue/references/phase-1-entry-point-resolution.md",
+    "skills/ensemble-fix-issue/references/phase-2-analysis-and-planning.md",
+    "skills/ensemble-fix-issue/references/phase-3-execution.md",
+    "skills/ensemble-fix-issue/references/phase-4-validation-and-delivery.md",
+    "skills/ensemble-fold-prompt/SKILL.md",
+    "skills/ensemble-generate-feature-tests/SKILL.md",
+    "skills/ensemble-generate-reqnroll-bindings/SKILL.md",
+    "skills/ensemble-implement-bead/SKILL.md",
+    "skills/ensemble-implement-bead/references/phase-1-preflight.md",
+    "skills/ensemble-implement-bead/references/phase-2-execute.md",
+    "skills/ensemble-implement-bead/references/phase-3-pull-request.md",
+    "skills/ensemble-implement-trd-tasks/SKILL.md",
+    "skills/ensemble-implement-trd-tasks/references/phase-1-preflight.md",
+    "skills/ensemble-implement-trd-tasks/references/phase-2-scaffold.md",
+    "skills/ensemble-implement-trd-tasks/references/phase-3-execute.md",
+    "skills/ensemble-implement-trd-tasks/references/phase-4-quality-gate.md",
+    "skills/ensemble-implement-trd-tasks/references/phase-5-completion.md",
+    "skills/ensemble-inject-standards/SKILL.md",
+    "skills/ensemble-issue/SKILL.md",
+    "skills/ensemble-list-issue/SKILL.md",
+    "skills/ensemble-new-feature/SKILL.md",
+    "skills/ensemble-new-feature/references/phase-1-entry-point-resolution.md",
+    "skills/ensemble-new-feature/references/phase-2-stage-resolution.md",
+    "skills/ensemble-new-feature/references/phase-3-execute-stage.md",
+    "skills/ensemble-onboard/SKILL.md",
+    "skills/ensemble-pr-merge/SKILL.md",
+    "skills/ensemble-prd/SKILL.md",
+    "skills/ensemble-refine-prd/SKILL.md",
+    "skills/ensemble-refine-prd/references/phase-1-collaborative-review.md",
+    "skills/ensemble-refine-prd/references/phase-2-prd-review.md",
+    "skills/ensemble-refine-prd/references/phase-3-meeting-sourced-review.md",
+    "skills/ensemble-refine-prd/references/phase-4-enhancement.md",
+    "skills/ensemble-refine-prd/references/phase-5-readiness-gate-re-score.md",
+    "skills/ensemble-refine-prd/references/phase-6-output-management.md",
+    "skills/ensemble-refine-trd/SKILL.md",
+    "skills/ensemble-refine-trd/references/phase-1-collaborative-review.md",
+    "skills/ensemble-refine-trd/references/phase-2-trd-review.md",
+    "skills/ensemble-refine-trd/references/phase-3-enhancement.md",
+    "skills/ensemble-refine-trd/references/phase-4-design-readiness-gate-re-score.md",
+    "skills/ensemble-refine-trd/references/phase-5-output-management.md",
+    "skills/ensemble-reinstall-plugins/SKILL.md",
+    "skills/ensemble-release/SKILL.md",
+    "skills/ensemble-release/references/phase-1-release-initialization.md",
+    "skills/ensemble-release/references/phase-2-quality-gates.md",
+    "skills/ensemble-release/references/phase-3-staging-deployment.md",
+    "skills/ensemble-release/references/phase-4-production-deployment.md",
+    "skills/ensemble-release/references/phase-5-release-completion.md",
+    "skills/ensemble-release/references/phase-6-rollback.md",
+    "skills/ensemble-reqnroll-tdd/SKILL.md",
+    "skills/ensemble-reqnroll/SKILL.md",
+    "skills/ensemble-requirement-status/SKILL.md",
+    "skills/ensemble-retro/SKILL.md",
+    "skills/ensemble-sessionlog/SKILL.md",
+    "skills/ensemble-standards/SKILL.md",
+    "skills/ensemble-trd-dependency-graph/SKILL.md",
+    "skills/ensemble-trd/SKILL.md",
+    "skills/ensemble-validate-requirements/SKILL.md",
+    "skills/ensemble-verify-requirements/SKILL.md",
+    "skills/exunit/SKILL.md",
+    "skills/flake-reproduction/SKILL.md",
+    "skills/flyio/SKILL.md",
+    "skills/git-town/SKILL.md",
+    "skills/git-town/scripts/test-validate.sh",
+    "skills/git-town/scripts/validate-git-town.sh",
+    "skills/helm/SKILL.md",
+    "skills/implement-trd-tasks-reference/SKILL.md",
+    "skills/implement-trd-tasks-reference/reference/pr-bodies.md",
+    "skills/implement-trd-tasks-reference/reference/workstream-scaffold.md",
+    "skills/incident-triage/SKILL.md",
+    "skills/jest/REFERENCE.md",
+    "skills/jest/SKILL.md",
+    "skills/jira/SKILL.md",
+    "skills/kubernetes/SKILL.md",
+    "skills/langgraph/SKILL.md",
+    "skills/linear/SKILL.md",
+    "skills/local-ci-gate/SKILL.md",
+    "skills/nestjs/SKILL.md",
+    "skills/openai/SKILL.md",
+    "skills/perplexity/SKILL.md",
+    "skills/phoenix/SKILL.md",
+    "skills/pr-merge-trace/SKILL.md",
+    "skills/pr-review-cycle/SKILL.md",
+    "skills/pr-review-cycle/reference/fix-issue-pr-body.md",
+    "skills/pr-review-cycle/reference/inputs.md",
+    "skills/pr-review-cycle/reference/ledger-and-verification.md",
+    "skills/pr-review-cycle/reference/merge-gate.md",
+    "skills/pr-review-cycle/reference/remote-phase.md",
+    "skills/pr-review-cycle/reference/review-run.md",
+    "skills/pr-review-cycle/reference/scope-guidance-depth.md",
+    "skills/pr-review-cycle/reference/status-and-state.md",
+    "skills/pr-review-cycle/reference/triage-fix-reverify.md",
+    "skills/pr-review-eval/SKILL.md",
+    "skills/pr-review-eval/reference/eval-details.md",
+    "skills/pr-review-explainer/SKILL.md",
+    "skills/pr-review-remediation/SKILL.md",
+    "skills/pr-review-request/SKILL.md",
+    "skills/pr-review-request/reference/cost-gate-and-concurrency.md",
+    "skills/pr-review-request/reference/reading-ci-and-snapshot.md",
+    "skills/pr-review-sweep/SKILL.md",
+    "skills/pr-review-sweep/reference/sweep-details.md",
+    "skills/pytest/REFERENCE.md",
+    "skills/pytest/SKILL.md",
+    "skills/rails/SKILL.md",
+    "skills/railway/REFERENCE.md",
+    "skills/railway/SKILL.md",
+    "skills/react/SKILL.md",
+    "skills/reqnroll/REFERENCE.md",
+    "skills/reqnroll/SKILL.md",
+    "skills/rspec/REFERENCE.md",
+    "skills/rspec/SKILL.md",
+    "skills/safe-migration/SKILL.md",
+    "skills/smoke-test-runner/SKILL.md",
+    "skills/smoke-test-runner/scripts/execute-health-checks.js",
+    "skills/smoke-test-runner/scripts/execute-journeys.js",
+    "skills/smoke-test-runner/scripts/orchestrate-smoke-tests.js",
+    "skills/smoke-test-runner/scripts/smoke-util.js",
+    "skills/smoke-test-runner/scripts/test-auth-flows.js",
+    "skills/smoke-test-runner/scripts/test-connectivity.js",
+    "skills/smoke-test-runner/scripts/test-integrations.js",
+    "skills/staleness-gate/SKILL.md",
+    "skills/supabase/REFERENCE.md",
+    "skills/supabase/SKILL.md",
+    "skills/threat-model/SKILL.md",
+    "skills/tool-path-resolution/SKILL.md",
+    "skills/vercel/REFERENCE.md",
+    "skills/vercel/SKILL.md",
+    "skills/weaviate/SKILL.md",
+    "skills/writing-playwright-tests/REFERENCE.md",
+    "skills/writing-playwright-tests/SKILL.md",
+    "skills/xunit/SKILL.md"
+  ]
+}

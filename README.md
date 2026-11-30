@@ -1,6 +1,6 @@
 # Ensemble Plugins
 
-Modular plugin ecosystem for AI coding agents (Claude Code first, plus Pi/Oh My Pi, OpenCode and Codex CLI). Ensemble packages a spec-driven workflow (PRD, TRD, Beads task graph, implementation, PR) together with framework skills, specialist agents and repository assessments. Install only the packages you need, or the full bundle.
+Modular plugin ecosystem for AI coding agents (Claude Code first, plus Pi/Oh My Pi, OpenCode, Codex CLI and GitHub Copilot). Ensemble packages a spec-driven workflow (PRD, TRD, Beads task graph, implementation, PR) together with framework skills, specialist agents and repository assessments. Install only the packages you need, or the full bundle.
 
 ![The Spec-Driven Factory: Ensemble Plugin Ecosystem](docs/images/ensemble-architecture.png)
 
@@ -44,7 +44,7 @@ Then, in a project:
 
 `/ensemble-full:ensemble-feature new <idea>` runs the same idea-to-PR flow as one resumable, checkpointed run. For a read-only look at a repository, run `/ensemble-full:ensemble-assess repo`.
 
-> **Command names.** `ensemble-full` ships skills only, so in Claude Code its commands are `/ensemble-full:ensemble-<name>`. The `/ensemble:<name>` form used elsewhere in this document is what the standalone plugins (for example `ensemble-development`) and the Pi, Codex and OpenCode runtimes use.
+> **Command names.** `ensemble-full` ships skills only, so in Claude Code its commands are `/ensemble-full:ensemble-<name>`. The `/ensemble:<name>` form used elsewhere in this document is what the standalone plugins (for example `ensemble-development`) and the Pi, Codex and OpenCode runtimes use. GitHub Copilot uses `/ensemble-<name>`, as Pi does.
 
 The full workflow needs the `br` (beads_rust) and `bv` (beads_viewer) CLIs on `PATH`. Walkthroughs live in the [user guide](docs/guides/user-guide.md).
 
@@ -119,6 +119,23 @@ npx ensemble-codex-install . --force
 
 From a checkout: `npm run generate:codex` then `npm run install:codex -- /path/to/project`. See [packages/codex/README.md](packages/codex/README.md).
 
+### GitHub Copilot
+
+Install as a Copilot CLI plugin (the primary path):
+
+```bash
+copilot plugin install Sunstone-Partners/ensemble:packages/copilot
+```
+
+Or copy the generated layout into a project's `.github/` tree:
+
+```bash
+npm install -D @sunstone-partners/ensemble-copilot
+npx ensemble-copilot-install . --force
+```
+
+Commands are invoked as `/ensemble-<command>` in VS Code and Copilot CLI (each command is a skill, plus a prompt file for VS Code). From a checkout: `npm run generate:copilot` then `npm run install:copilot -- /path/to/project`. See [packages/copilot/README.md](packages/copilot/README.md).
+
 ### OpenCode
 
 See [OpenCode support](#opencode-support).
@@ -162,6 +179,7 @@ Versions below are taken from each package's `package.json`.
 | `ensemble-opencode` | 5.4.1 | OpenCode runtime translation layer |
 | `ensemble-pi` | 1.6.20 | Pi runtime translation layer (own version line) |
 | `ensemble-codex` | 6.0.2 | Codex CLI runtime translation layer |
+| `ensemble-copilot` | 1.0.0 | GitHub Copilot runtime translation layer (agents, prompt files, skills, hooks under `.github/`) |
 | `ensemble-agent-core` | 0.1.2 | Shared run-index I/O primitives for the `new-feature` and `fix-issue` workflows (library) |
 | `ensemble-pi-extension` | 0.1.2 | Pi extension providing native command completion for the dispatcher commands (no marketplace entry; installed from a checkout) |
 
@@ -466,6 +484,34 @@ Skill directories use the bare technology name. The tree has 58 source skill dir
 | Status | Primary | Supported; `ensemble-pi` is on its own version line (1.6.16) | Maintenance only |
 
 Pi generation prunes stale output only when a file carries the generator's own marker, so hand-authored files survive.
+
+### GitHub Copilot support
+
+`ensemble-copilot` translates Ensemble agents, commands, skills and hooks into the GitHub Copilot customization layout, read by Copilot CLI, VS Code and Copilot in the cloud.
+
+```bash
+# Generate into packages/copilot/.github/ (committed), or check the committed output
+npm run generate:copilot
+npm run generate:copilot:check
+
+# Install into a project (file-level copy into .github/; --force to replace, --link to symlink)
+npm run install:copilot -- /path/to/project
+```
+
+Output layout:
+
+```text
+packages/copilot/.github/
+  copilot-instructions.md       # repository instructions
+  agents/*.agent.md             # custom agents, tool lists translated
+  prompts/ensemble-*.prompt.md  # /ensemble-<command> in VS Code; hidden commands under prompts/_hidden/
+  skills/<name>/                # Agent Skills, copied; a command skill is /ensemble-<command> in VS Code and Copilot CLI
+  hooks/ensemble.json           # the hooks Copilot can honour, through ensemble/hook-adapter.js
+  ensemble/lib/<package>/       # vendored runtime for rewritten ${CLAUDE_PLUGIN_ROOT} paths
+  plugin/plugin.json            # Copilot CLI plugin manifest
+```
+
+Hooks Copilot cannot honour (`StopFailure`) and the partially honoured ones are listed in [packages/copilot/README.md](packages/copilot/README.md). Nothing has been verified on a live Copilot yet.
 
 ### OpenCode support
 

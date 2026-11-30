@@ -1,0 +1,7 @@
+{
+  "name": "@sunstone-partners/ensemble-copilot-vendor-e2e-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runtime files of packages/e2e-testing vendored by scripts/generate-copilot/index.js; run npm install here to resolve the dependencies outside the monorepo.",
+  "dependencies": {}
+}

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **GitHub Copilot runtime (`ensemble-copilot` 1.0.0, PRD-2026-c0295a43, TRD-2026-c0295a43):** `scripts/generate-copilot/index.js` translates the Ensemble agents, commands, skills and hooks into the Copilot customization layout under `packages/copilot/.github/` (custom agents with translated tool lists, `/ensemble-<command>` prompt files for VS Code, the skills themselves as `/ensemble-<command>` in VS Code and Copilot CLI, `copilot-instructions.md`, a hook file run through a Copilot-to-Claude payload adapter, vendored runtime files for every `${CLAUDE_PLUGIN_ROOT}` path, and a Copilot CLI plugin manifest). Root scripts `generate:copilot`, `generate:copilot:check` (also part of `generate:validate`) and `install:copilot`; `npx ensemble-copilot-install <path> [--force] [--link]` installs into a project's `.github/` without touching anything else there. The `StopFailure` hook has no Copilot counterpart; `UserPromptSubmit` and `PermissionRequest` are partial. Shipped skills drop `disable-model-invocation` and state their `$ARGUMENTS` once at the top, both found on the first Copilot CLI run; VS Code and the cloud agent are not verified yet.
+
 ## [10.0.0] - 2026-11-17
 
 This release is major because `/ensemble:implement-trd-beads` is retired in favour of `/ensemble:implement-trd-tasks` with no alias (TRD-020, below); update any script or habit that calls the old name. It also carries the skills evaluation harness, the configurable tracker backend (kata), the full-bundle PR merge, and the fixes listed below.

@@ -1,0 +1,7 @@
+{
+  "name": "@sunstone-partners/ensemble-copilot-vendor-lifecycle-claude",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runtime files of packages/lifecycle-claude vendored by scripts/generate-copilot/index.js; run npm install here to resolve the dependencies outside the monorepo.",
+  "dependencies": {}
+}
