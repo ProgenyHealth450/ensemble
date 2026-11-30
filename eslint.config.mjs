@@ -73,6 +73,10 @@ export default tseslint.config(
       'packages/pi/prompts/**',
       'packages/pi/agents/**',
       'packages/pi/commands/**',
+      // Generated Copilot output (npm run generate:copilot): skills and their
+      // scripts are byte copies of packages/*/skills, checked by
+      // generate:copilot --check in generate:validate; lint the sources.
+      'packages/copilot/.github/skills/**',
     ],
   },
   js.configs.recommended,

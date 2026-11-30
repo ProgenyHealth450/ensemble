@@ -47,6 +47,12 @@ describe('hook-adapter payload translation', () => {
   test('matchers apply over the Claude tool name', () => {
     expect(adapter.matches('Bash', 'Bash')).toBe(true);
     expect(adapter.matches('Bash|mcp__.*', 'Read')).toBe(false);
+    expect(adapter.matches('Bash|mcp__.*', 'mcp__github__search')).toBe(true);
+    expect(adapter.matches('Bash|mcp__.*', 'Bashful')).toBe(false);
+    expect(adapter.matches('Skill|Task|Agent', 'Task')).toBe(true);
+    expect(adapter.matches('*', 'Anything')).toBe(true);
+    expect(adapter.matches('mcp__*__search', 'mcp__github__search')).toBe(true);
+    expect(adapter.matches('mcp__*__search', 'mcp__github__list')).toBe(false);
     expect(adapter.matches('', undefined)).toBe(true);
     expect(adapter.claudeToolName('powershell')).toBe('Bash');
     expect(adapter.claudeToolName('skill')).toBe('Skill');

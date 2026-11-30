@@ -119,14 +119,37 @@ function toClaudePayload(event, copilot) {
   return base;
 }
 
+/**
+ * One alternative of a Claude matcher against a tool name, without building a RegExp from the
+ * matcher: every hooks.json matcher in this repository is a `|` list of tool names in which
+ * `.*` or `*` stands for "anything" (`Bash|mcp__.*`). Each alternative is split on those
+ * wildcards and the literal pieces must appear in order, the first at the start and the last
+ * at the end.
+ */
+function matchesOne(alternative, toolName) {
+  const pieces = alternative.split(/\.\*|\*/);
+  if (pieces.length === 1) return toolName === alternative;
+  let at = 0;
+  for (let i = 0; i < pieces.length; i += 1) {
+    const piece = pieces[i];
+    if (i === 0) {
+      if (!toolName.startsWith(piece)) return false;
+      at = piece.length;
+    } else if (i === pieces.length - 1) {
+      return piece === '' || (toolName.endsWith(piece) && toolName.length - piece.length >= at);
+    } else {
+      const found = toolName.indexOf(piece, at);
+      if (found === -1) return false;
+      at = found + piece.length;
+    }
+  }
+  return true;
+}
+
 function matches(matcher, toolName) {
   if (!matcher) return true;
   if (!toolName) return false;
-  try {
-    return new RegExp(`^(?:${matcher})$`).test(toolName);
-  } catch {
-    return matcher.split('|').includes(toolName);
-  }
+  return matcher.split('|').map((m) => m.trim()).some((m) => matchesOne(m, toolName));
 }
 
 /** The original Claude command, with its `.github/ensemble/` paths made absolute and a bare script run by node. */
